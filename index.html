@@ -1,165 +1,297 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gedamo Tesema</title>
-  <link rel="stylesheet" href="style.css" />
-  <script defer src="script.js"></script>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gedamo Tesema | Software Engineering Student & Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Gedamo Tesema, Software Engineering student in Addis Ababa building full-stack web apps, Expo mobile apps, payments, and ESP32 IoT & robotics systems."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
 
-  <!-- Theme Toggle -->
-  <div class="mode-toggle">
-    <label class="switch">
-      <input type="checkbox" id="themeToggle">
-      <span class="slider"></span>
-    </label>
-  </div>
+    <header class="nav-wrap">
+      <nav class="nav" aria-label="Primary">
+        <a href="#top" class="brand">
+          <span class="brand-mark">GT</span>
+          <span class="brand-name">Gedamo Tesema</span>
+        </a>
 
-  <!-- Scroll Progress -->
-  <div id="scrollProgress"></div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Stack</a>
+          <a href="#contact">Contact</a>
+        </div>
 
-  <!-- Navigation -->
-  <nav id="navbar">
-    <ul>
-      <li><a href="#hero" class="active">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle theme"
+        >
+          <span id="themeIcon">☀</span>
+        </button>
+      </nav>
+    </header>
 
-  <main>
+    <main id="top" class="container">
+      <!-- Hero -->
+      <section class="hero reveal">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Open to internships &amp; collaborations · Addis Ababa, Ethiopia</span>
+        </div>
 
-    <!-- Hero Section -->
-    <section id="hero">
-      <h1 class="glitch" data-text="Gedamo Tesema">Gedamo Tesema</h1>
-      <p id="typed-text" class="typed-text"></p>
-      <div class="hero-buttons">
-        <a href="mailto:tesemagedamo@gmail.com" class="btn">Contact Me</a>
-        <a href="https://t.me/GTl1003" target="_blank" rel="noopener" class="btn btn-outline">Telegram</a>
+        <h1>
+          Building software that connects
+          <span class="gradient-text">web, mobile, and hardware.</span>
+        </h1>
+
+        <p class="hero-sub">
+          I'm <strong>Gedamo Tesema</strong>, a Software Engineering student focused on
+          end-to-end systems: from TypeScript web apps and Expo mobile apps to
+          FastAPI computer-vision backends, payment integrations, and ESP32 IoT devices.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          <a
+            href="https://github.com/gedamotesema"
+            target="_blank"
+            rel="noreferrer"
+            class="btn btn-ghost"
+          >
+            GitHub ↗
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>9+</strong>
+            <span>Shipped projects</span>
+          </div>
+          <div class="stat">
+            <strong>Full-Stack</strong>
+            <span>Web · Mobile · API</span>
+          </div>
+          <div class="stat">
+            <strong>IoT &amp; ML</strong>
+            <span>ESP32 · OpenCV</span>
+          </div>
+          <div class="stat">
+            <strong>Payments</strong>
+            <span>Chapa integration</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="section reveal">
+        <div class="section-head">
+          <span class="eyebrow">About</span>
+          <h2>Practical engineering, end to end.</h2>
+          <p class="section-sub">
+            I enjoy turning real problems into clean, reliable software. Most of my
+            work combines thoughtful interfaces with solid backends and, when the
+            project calls for it, physical sensors and embedded firmware.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="glass-card pillar">
+            <div class="pillar-icon blue">⌘</div>
+            <h3>Full-Stack Web &amp; Mobile</h3>
+            <p>
+              TypeScript monorepos, React, Next.js, Vite, Tailwind CSS, and Expo React
+              Native apps wired to clean REST and WebSocket APIs.
+            </p>
+          </article>
+
+          <article class="glass-card pillar">
+            <div class="pillar-icon green">◈</div>
+            <h3>Embedded IoT &amp; Robotics</h3>
+            <p>
+              Dual-ESP32 robot control, ESP32-CAM streaming, HC-SR04 ultrasonic and
+              MPU6050 IMU telemetry, DHT11/BMP280 weather nodes, and offline operation.
+            </p>
+          </article>
+
+          <article class="glass-card pillar">
+            <div class="pillar-icon purple">◎</div>
+            <h3>Payments &amp; Production Basics</h3>
+            <p>
+              MongoDB, SQLite, SQL, Docker Compose, Chapa payment gateway flows,
+              scrypt/JWT authentication, role-based access, and Playwright E2E tests.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="section reveal">
+        <div class="section-head row-head">
+          <div>
+            <span class="eyebrow">Selected Work</span>
+            <h2>Featured Projects</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="chip active" data-filter="all" type="button">All</button>
+            <button class="chip" data-filter="fullstack" type="button">Full-Stack</button>
+            <button class="chip" data-filter="iot" type="button">IoT &amp; Robotics</button>
+            <button class="chip" data-filter="academic" type="button">Academic</button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </section>
+
+      <!-- Tech Stack -->
+      <section id="skills" class="section reveal">
+        <div class="section-head">
+          <span class="eyebrow">Toolbox</span>
+          <h2>Tech Stack</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="glass-card skill-card">
+            <h3>Languages</h3>
+            <div class="tag-list">
+              <span>TypeScript</span>
+              <span>Python</span>
+              <span>JavaScript</span>
+              <span>Java</span>
+              <span>PHP</span>
+              <span>C++ / Arduino</span>
+              <span>SQL</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card">
+            <h3>Web &amp; Mobile</h3>
+            <div class="tag-list">
+              <span>React</span>
+              <span>Next.js</span>
+              <span>Expo / React Native</span>
+              <span>Vite</span>
+              <span>Tailwind CSS</span>
+              <span>Three.js</span>
+              <span>HTML &amp; CSS</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card">
+            <h3>Backend, Data &amp; Testing</h3>
+            <div class="tag-list">
+              <span>FastAPI</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>MongoDB</span>
+              <span>SQLite</span>
+              <span>Docker</span>
+              <span>Playwright</span>
+              <span>OpenCV</span>
+              <span>Chapa API</span>
+              <span>Git &amp; GitHub</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card">
+            <h3>Embedded &amp; Hardware</h3>
+            <div class="tag-list">
+              <span>ESP32</span>
+              <span>ESP32-CAM</span>
+              <span>HC-SR04 Ultrasonic</span>
+              <span>MPU6050 IMU</span>
+              <span>DHT11</span>
+              <span>BMP280</span>
+              <span>DFPlayer Mini</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section reveal">
+        <div class="glass-card contact-card">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2>Let's build something useful together.</h2>
+            <p class="section-sub">
+              Reach out for internships, junior engineering roles, freelance work, or
+              collaboration on practical software and hardware projects.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:tesemagedamo@gmail.com">
+              Email Me
+            </a>
+            <button id="copyEmailBtn" class="btn btn-secondary" type="button">
+              Copy Email
+            </button>
+            <a
+              class="btn btn-secondary"
+              href="https://www.linkedin.com/in/gedamo-tesema-8087b9362/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/gedamotesema"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub ↗
+            </a>
+          </div>
+
+          <div class="contact-meta">
+            <span>Main: <a href="mailto:tesemagedamo@gmail.com">tesemagedamo@gmail.com</a></span>
+            <span class="sep">·</span>
+            <span>Academic: <a href="mailto:gedaforschoolstuff@gmail.com">gedaforschoolstuff@gmail.com</a></span>
+            <span class="sep">·</span>
+            <span>Addis Ababa, Ethiopia</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> Gedamo Tesema</span>
+      <span>Hosted on GitHub Pages</span>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="projectModal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <div>
+            <span id="modalCategory" class="badge"></span>
+            <h3 id="modalTitle"></h3>
+          </div>
+          <button id="modalClose" class="icon-btn" type="button" aria-label="Close">✕</button>
+        </div>
+        <p id="modalDesc" class="modal-desc"></p>
+        <ul id="modalHighlights" class="modal-highlights"></ul>
+        <div id="modalTags" class="tag-list"></div>
+        <div id="modalLinks" class="modal-links"></div>
       </div>
-    </section>
+    </div>
 
-    <!-- About Section -->
-    <section id="about" class="glassmorphic">
-      <h2>About Me</h2>
-      <p>
-        I'm Gedamo Tesema, a 22-year-old self-taught Software Engineer and current Digitization & Communication Manager at Jamiione.  
-        I started coding in Grade 7, and since then, I've developed deep expertise in both legacy and modern technologies.  
-        My journey began long before university, where I landed my first role at Jamiione as a Data Organizer. Within a short time, I was promoted to Tech Support Officer thanks to my passion for technology.
-      </p>
-      <p>
-        During my time at Jamiione, I digitized over 25,000 Edir members and played a major role in the digital transformation of traditional community systems.  
-        I’ve diagnosed critical bugs, improved core applications, and supported teams with hands-on tech training—including company-wide workshops on Microsoft 365.
-      </p>
-      <p>
-        I am now pursuing a BSc in Software Engineering at Wachemo University while continuing to lead digital innovation at Jamiione.  
-        My mission is to build systems that transform tradition with innovation—one line of code at a time.
-      </p>
-    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-    <!-- Skills Section -->
-    <section id="skills" class="glassmorphic">
-      <h2>Skills</h2>
-      <div class="skills-container">
-        <!-- You can dynamically inject or list these -->
-        <ul>
-          <li>HTML, CSS, JavaScript</li>
-          <li>PHP, Laravel, Node.js, React</li>
-          <li>SQL, MySQL, MongoDB</li>
-          <li>Telegram API, Python</li>
-          <li>Microsoft Office 365, Google Workspace</li>
-          <li>System Analysis, Digital Transformation</li>
-          <li>Tech Support & Training</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="glassmorphic">
-      <h2>Projects</h2>
-      <div class="projects-grid">
-        <article class="project-card" tabindex="0">
-          <h3>EDIR digital transformation with jamii.one</h3>
-          <p>Connected over 25K+ traditional Edir members to digital service</p>
-          
-        </article>
-        <article class="project-card" tabindex="0">
-          <h3>Student Management System</h3>
-          <p>End-to-end platform for student records, payments, and results.</p>
-          <span class="tech">PHP, JavaScript, MySQL</span>
-        </article>
-        <article class="project-card" tabindex="0">
-          <h3>NGO and Charity Websites</h3>
-          <p>Built branded, responsive platforms for community development organizations.</p>
-          <span class="tech">HTML, CSS, JS, PHP</span>
-        </article>
-        <article class="project-card" tabindex="0">
-          <h3>Custom CRM System</h3>
-          <p>Internal tool for managing customers, products, and leads.</p>
-          <span class="tech">React, Node.js, MongoDB</span>
-        </article>
-        <article class="project-card" tabindex="0">
-          <h3>Telegram Admission Bot</h3>
-          <p>Smart bot for student registration, payment proof collection, and admin approval.</p>
-          <span class="tech">Python, Telegram API, PostgreSQL</span>
-        </article>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="glassmorphic">
-      <h2>Experience</h2>
-      <div class="timeline-horizontal" tabindex="0">
-        <div class="timeline-item">
-          <strong>Digitization & Communication Manager – Jamiione</strong>
-          <span>Jun 2023 – Present</span>
-          <p>Leading digital transformation, tech training, and communication strategies.</p>
-        </div>
-        <div class="timeline-item">
-          <strong>Tech Support Officer – Jamiione</strong>
-          <span>2022 – 2023</span>
-          <p>Diagnosed platform issues, trained users, and supported app feature rollouts.</p>
-        </div>
-        <div class="timeline-item">
-          <strong>Data Organizer – Jamiione</strong>
-          <span>2022 – 2023</span>
-          <p>Digitized over 25K+ Edir records, enabling a seamless transition to the platform.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="glassmorphic">
-      <h2>Contact Me</h2>
-      <form id="contactForm" novalidate>
-        <div class="form-group">
-          <input type="text" id="name" required />
-          <label for="name">Name</label>
-        </div>
-        <div class="form-group">
-          <input type="email" id="email" required />
-          <label for="email">Email</label>
-        </div>
-        <div class="form-group">
-          <textarea id="message" rows="4" required></textarea>
-          <label for="message">Message</label>
-        </div>
-        <button type="submit" class="btn">Send</button>
-        <p class="form-message" aria-live="polite"></p>
-      </form>
-    </section>
-
-  </main>
-
-  <!-- Background Canvas -->
-  <canvas id="particles"></canvas>
-
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
-
-
