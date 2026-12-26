@@ -235,11 +235,12 @@ chips.forEach((chip) => {
 
 // Build 3x3 interactive portrait segment overlay mapping each tile -> 1 project
 const segGrid = document.getElementById("segmentGrid");
+const segTiles = [];
 PROJECTS.forEach((proj, idx) => {
   const tile = document.createElement("button");
   tile.type = "button";
   tile.className = "seg-tile";
-  tile.innerHTML = `<span>0${idx + 1} ${proj.title}</span>`;
+  tile.innerHTML = `<span class="seg-num">0${idx + 1}</span><span class="seg-label">0${idx + 1} ${proj.title}</span>`;
   tile.addEventListener("click", () => {
     const targetCard = document.querySelector(`[data-project-id="${proj.id}"]`);
     if (targetCard) {
@@ -251,6 +252,7 @@ PROJECTS.forEach((proj, idx) => {
     }
   });
   segGrid.appendChild(tile);
+  segTiles.push(tile);
 });
 
 // Copy email helper
@@ -307,10 +309,17 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
 renderProjects("all");
 
 /* =========================================================================
-   Interactive Halftone Portrait -> 9 Project Cards Pixel Dissolve Engine
-   Samples real pixels from assets/portrait.jpg, renders an engraved interactive
-   hero canvas (cursor ripple!), and streams 9 pixel clusters into the 9
-   project cards as you scroll down or click "Dissolve into Projects".
+   True Tile-by-Tile Halftone Portrait -> 9 Project Cards Morph Engine
+   - Renders the ENTIRE portrait directly from sampled engraved scanline pixels
+     (no ghost fade!).
+   - As you scroll down, segments 01..09 physically peel away one by one from
+     their exact 3x3 slot in the portrait, leaving a dashed blueprint slot
+     numbered 01..09.
+   - Each departing segment stays grouped as a cohesive cluster of ink streaks
+     and flies directly into its matching project card, which ONLY materializes
+     and sharpens as its pixels arrive and lock in!
+   - Clicking "Dissolve into Projects" runs a smooth ~1.7s cinematic scroll so
+     you can watch every single piece transform in sequence.
    ========================================================================= */
 (function initPortraitDissolve() {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -331,16 +340,31 @@ renderProjects("all");
   const img = new Image();
   img.src = "assets/portrait.jpg";
 
-  const GRID = 54; // 54x54 = ~2,916 engraved halftone pixels for silky 60fps
+  const GRID = 60; // 60x60 = 3,600 crisp engraved scanline pixels
+  const SEG_DURATION = 0.36; // each tile completes flight over 36% of scroll range
+  const SEG_STAGGER = 0.075; // sequential wave 01 -> 02 -> ... -> 09
   let particles = [];
   let pointer = { x: -999, y: -999, active: false };
-  let scrollProgress = 0; // 0 = intact portrait, 1 = pixels locked into 9 cards
+  let scrollProgress = 0;
   let smoothProgress = 0;
-  let lastBurstCards = false;
-  let heroRect = { left: 0, top: 0, width: 360, height: 360 };
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let activeFilter = "all";
 
-  function resizeOverlay() {
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      activeFilter = chip.dataset.filter || "all";
+      if (activeFilter !== "all") {
+        // When filtering, keep visible cards crisp and legible
+        document.querySelectorAll("#projectsGrid .project-card").forEach((c) => {
+          c.style.opacity = "1";
+          c.style.transform = "";
+          c.classList.remove("awaiting-pixels");
+        });
+      }
+    });
+  });
+
+  function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     overlayCanvas.width = Math.floor(window.innerWidth * dpr);
     overlayCanvas.height = Math.floor(window.innerHeight * dpr);
@@ -349,17 +373,16 @@ renderProjects("all");
     octx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const rect = stage.getBoundingClientRect();
-    heroRect = rect;
     heroCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
     heroCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
     hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function buildParticles() {
-    const sampleCanvas = document.createElement("canvas");
-    sampleCanvas.width = GRID;
-    sampleCanvas.height = GRID;
-    const sctx = sampleCanvas.getContext("2d");
+    const sc = document.createElement("canvas");
+    sc.width = GRID;
+    sc.height = GRID;
+    const sctx = sc.getContext("2d");
     sctx.drawImage(img, 0, 0, GRID, GRID);
     const data = sctx.getImageData(0, 0, GRID, GRID).data;
 
@@ -367,21 +390,16 @@ renderProjects("all");
     for (let gy = 0; gy < GRID; gy++) {
       for (let gx = 0; gx < GRID; gx++) {
         const i = (gy * GRID + gx) * 4;
-        const r = data[i];
-        const g = data[i + 1];
-        const b = data[i + 2];
-        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
 
-        // Divide portrait cleanly into 3x3 segments -> 9 projects (0..8)
         const sx = Math.min(2, Math.floor((gx / GRID) * 3));
         const sy = Math.min(2, Math.floor((gy / GRID) * 3));
         const seg = sy * 3 + sx;
 
-        // Local position within segment (0..1) so pixels land evenly inside each card
-        const lx = ((gx / GRID) * 3) - sx;
-        const ly = ((gy / GRID) * 3) - sy;
+        // Local coordinates inside its 3x3 segment (0..1)
+        const lx = (gx / GRID) * 3 - sx;
+        const ly = (gy / GRID) * 3 - sy;
 
-        // Horizontal streak delay echoes the portrait's engraved line texture
         const seed = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453;
         const rand = seed - Math.floor(seed);
 
@@ -394,13 +412,10 @@ renderProjects("all");
           lx,
           ly,
           lum,
-          // Magnetic scatter state for hero cursor hover
           dx: 0,
           dy: 0,
-          // Flight properties
-          delay: (sy * 0.11) + (rand * 0.24),
-          driftX: (rand - 0.5) * 140 + (sx - 1) * 40,
-          streakW: 1.5 + (1 - lum) * 3.8,
+          microDelay: (rand - 0.5) * 0.09,
+          arcLift: 18 + rand * 38,
           rand,
         });
       }
@@ -412,151 +427,168 @@ renderProjects("all");
     const projectsEl = document.getElementById("projects");
     if (!projectsEl) return;
     const projectsTop = projectsEl.getBoundingClientRect().top + scrollY;
-    const start = 40;
-    const end = Math.max(260, projectsTop - window.innerHeight * 0.42);
+    const start = 36;
+    const end = Math.max(300, projectsTop - window.innerHeight * 0.3);
     scrollProgress = Math.max(0, Math.min(1, (scrollY - start) / (end - start)));
   }
 
-  function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function easeInOutQuart(t) {
+    return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
   }
 
-  function getCardRects() {
-    const cards = Array.from(document.querySelectorAll("#projectsGrid .project-card"));
-    return PROJECTS.map((proj) => {
-      const idx = cards.findIndex((c) => c.dataset.projectId === proj.id);
-      if (idx >= 0) {
-        return cards[idx].getBoundingClientRect();
-      }
-      return null;
-    });
+  function segProgress(segIdx, globalP) {
+    const start = segIdx * SEG_STAGGER;
+    const raw = (globalP - start) / SEG_DURATION;
+    return Math.max(0, Math.min(1, raw));
   }
 
-  function renderFrame() {
+  function render() {
     const isLight = document.body.classList.contains("light");
     const rect = stage.getBoundingClientRect();
-    heroRect = rect;
+    const w = rect.width;
+    const h = rect.height;
+    const cellW = w / GRID;
+    const cellH = h / GRID;
 
-    // Smooth spring toward scroll target
-    smoothProgress += (scrollProgress - smoothProgress) * 0.11;
+    smoothProgress += (scrollProgress - smoothProgress) * 0.14;
     if (Math.abs(scrollProgress - smoothProgress) < 0.001) {
       smoothProgress = scrollProgress;
     }
 
-    const w = rect.width;
-    const h = rect.height;
-
-    // Clear both canvases
     hctx.clearRect(0, 0, w, h);
     octx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-    const cardRects = smoothProgress > 0.02 ? getCardRects() : [];
-    const inkRGB = isLight ? "17,17,21" : "240,240,244";
-    const cellW = w / GRID;
-    const cellH = h / GRID;
+    // Fetch live rects & compute per-segment morph state
+    const cardEls = Array.from(document.querySelectorAll("#projectsGrid .project-card"));
+    const cardMap = new Map();
+    cardEls.forEach((el) => cardMap.set(el.dataset.projectId, el));
 
-    // Update UI state when dissolved
-    const dissolved = smoothProgress > 0.58;
-    stage.classList.toggle("is-dissolved", dissolved);
-    replayBtn.hidden = !dissolved;
-    hintEl.textContent = dissolved
-      ? "Portrait dissolved into 9 project segments"
-      : "Hover to scatter · Scroll to dissolve into 9 projects";
+    const segStates = PROJECTS.map((proj, segIdx) => {
+      const sp = segProgress(segIdx, smoothProgress);
+      const cardEl = cardMap.get(proj.id) || null;
+      const cardRect = cardEl ? cardEl.getBoundingClientRect() : null;
 
-    if (smoothProgress > 0.88 && !lastBurstCards) {
-      lastBurstCards = true;
-      document.querySelectorAll("#projectsGrid .project-card").forEach((c) => {
-        c.classList.add("is-materialized");
-        setTimeout(() => c.classList.remove("is-materialized"), 750);
-      });
-    } else if (smoothProgress < 0.65) {
-      lastBurstCards = false;
-    }
+      // Update vacated slot blueprint on portrait
+      if (segTiles[segIdx]) {
+        segTiles[segIdx].classList.toggle("is-vacated", sp > 0.25);
+      }
 
-    // 1. Draw crisp underlying engraved image fading cleanly out as dissolve begins
-    if (smoothProgress < 0.36 && img.complete) {
-      const baseAlpha = Math.max(0, 1 - smoothProgress / 0.34);
-      hctx.save();
-      hctx.globalAlpha = baseAlpha * 0.96;
-      // Subtle inverted contrast feels incredible on dark obsidian background
-      hctx.filter = isLight ? "contrast(1.06)" : "grayscale(1) contrast(1.08)";
-      hctx.drawImage(img, 0, 0, w, h);
-      hctx.restore();
-    }
+      // Morph project card itself in direct sync with arriving pixels!
+      if (cardEl && activeFilter === "all") {
+        // Card stays veiled (0.12 dashed blueprint) until its pixels start arriving (sp > 0.45)
+        const reveal = Math.max(0, Math.min(1, (sp - 0.45) / 0.52));
+        const eased = easeInOutQuart(reveal);
+        cardEl.style.opacity = (0.14 + 0.86 * eased).toFixed(3);
+        const lift = (1 - eased) * 16;
+        const scale = 0.965 + 0.035 * eased;
+        cardEl.style.transform = eased > 0.99 ? "" : `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        cardEl.classList.toggle("awaiting-pixels", reveal < 0.65);
+        cardEl.classList.toggle("is-materialized", sp > 0.72 && sp < 0.98);
+      }
 
-    // 2. Render interactive scanline pixels on hero canvas OR flying on overlay canvas
+      return { sp, cardRect };
+    });
+
+    // Portrait frame visual state
+    const allLeft = smoothProgress > 0.78;
+    stage.classList.toggle("is-dissolved", allLeft);
+    replayBtn.hidden = smoothProgress < 0.5;
+    hintEl.textContent = allLeft
+      ? "All 9 segments moved into their projects"
+      : smoothProgress > 0.08
+        ? `Dissolving segments into projects (${Math.round(smoothProgress * 100)}%)`
+        : "Hover to scatter · Scroll to dissolve 9 tiles into 9 projects";
+
+    // Draw every single particle from real portrait luminance
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
-      // Skip very bright paper pixels during flight so only the portrait face/body dissolves
-      const isInk = p.lum < 0.82;
-      const baseX = p.nx * w;
-      const baseY = p.ny * h;
+      const st = segStates[p.seg];
+      const sp = st.sp;
 
-      // Hero cursor magnetic scatter (when intact)
-      if (smoothProgress < 0.25 && pointer.active) {
-        const vx = baseX - pointer.x;
-        const vy = baseY - pointer.y;
+      // Local stagger within the tile so horizontal engraving peels off crisply
+      const localRaw = Math.max(0, Math.min(1, (sp - 0.05 + p.microDelay) / 0.92));
+      const t = easeInOutQuart(localRaw);
+
+      // Base position inside hero canvas
+      const bx = p.nx * w;
+      const by = p.ny * h;
+
+      // Subtle paper grain vs dark engraved ink contrast
+      const inkStrength = 1 - p.lum;
+      if (inkStrength < 0.06 && t > 0.05) continue;
+
+      // Cursor magnetic ripple when tile is still seated in the portrait
+      if (localRaw < 0.12 && pointer.active) {
+        const vx = bx - pointer.x;
+        const vy = by - pointer.y;
         const dist = Math.hypot(vx, vy);
-        const radius = 64;
-        if (dist < radius && dist > 0.01) {
-          const force = (1 - dist / radius) * 26;
-          p.dx += ((vx / dist) * force * 1.4 - p.dx) * 0.22;
-          p.dy += ((vy / dist) * force * 0.45 - p.dy) * 0.22;
+        if (dist < 62 && dist > 0.01) {
+          const force = (1 - dist / 62) * 22;
+          p.dx += ((vx / dist) * force * 1.4 - p.dx) * 0.25;
+          p.dy += ((vy / dist) * force * 0.45 - p.dy) * 0.25;
         } else {
           p.dx *= 0.86;
           p.dy *= 0.86;
         }
       } else {
-        p.dx *= 0.84;
-        p.dy *= 0.84;
+        p.dx *= 0.82;
+        p.dy *= 0.82;
       }
 
-      if (smoothProgress <= 0.025) {
-        // Draw subtle displaced scanline pixels only near cursor when hovering
-        if (Math.abs(p.dx) > 0.4 || Math.abs(p.dy) > 0.4) {
-          const shade = isLight ? Math.round(p.lum * 220) : Math.round((1 - p.lum) * 240);
-          hctx.fillStyle = `rgba(${shade},${shade},${shade},0.88)`;
-          hctx.fillRect(baseX + p.dx - cellW * 0.5, baseY + p.dy - cellH * 0.4, cellW * 1.45, cellH * 0.72);
-        }
+      if (localRaw <= 0.02) {
+        // Seated cleanly inside hero portrait: draw engraved horizontal scanline pixel
+        // Match exact portrait polarity (dark ink on warm paper in light mode, crisp ivory ink in dark mode)
+        const v = isLight ? Math.round(p.lum * 238) : Math.round(28 + (1 - p.lum) * 218);
+        const lineW = cellW * (isLight ? 1.08 : (0.35 + inkStrength * 0.95));
+        const lineH = cellH * (0.45 + inkStrength * 0.52);
+        hctx.fillStyle = `rgb(${v},${v},${v})`;
+        hctx.fillRect(bx + p.dx - lineW * 0.5, by + p.dy - lineH * 0.5, lineW, lineH);
         continue;
       }
 
-      // Compute staggered per-particle flight progress
-      const span = 0.62;
-      const localRaw = Math.max(0, Math.min(1, (smoothProgress - p.delay) / span));
-      const t = easeInOutCubic(localRaw);
+      // In flight on fixed overlay canvas toward its EXACT project card!
+      if (!st.cardRect || localRaw >= 0.99 || inkStrength < 0.14) continue;
 
-      if (!isInk) continue;
+      const startX = rect.left + bx + p.dx;
+      const startY = rect.top + by + p.dy;
 
-      const startX = rect.left + baseX + p.dx;
-      const startY = rect.top + baseY + p.dy;
-      const targetRect = cardRects[p.seg];
+      // Map tile pixels cleanly across the matching card's full rectangle
+      const endX = st.cardRect.left + 12 + p.lx * Math.max(10, st.cardRect.width - 24);
+      const endY = st.cardRect.top + 12 + p.ly * Math.max(10, st.cardRect.height - 24);
 
-      if (!targetRect) continue;
-
-      const endX = targetRect.left + 14 + p.lx * (targetRect.width - 28);
-      const endY = targetRect.top + 14 + p.ly * (targetRect.height - 28);
-
-      // Horizontal streak curve echoes the photo's horizontal dissolve lines
       const arc = Math.sin(t * Math.PI);
-      const curX = startX + (endX - startX) * t + p.driftX * arc * 0.55;
-      const curY = startY + (endY - startY) * t - arc * 26;
+      const curX = startX + (endX - startX) * t;
+      const curY = startY + (endY - startY) * t - arc * p.arcLift;
 
-      // Fade out neatly once locked into the project card so card text stays sharp
-      const inkWeight = Math.min(1, (1 - p.lum) * 1.25);
-      const arriveFade = localRaw > 0.78 ? Math.max(0, 1 - (localRaw - 0.78) / 0.22) : 1;
-      const alpha = inkWeight * arriveFade * (0.45 + 0.55 * (1 - t * 0.35));
+      // Particles expand slightly as the small tile stretches to fill the card
+      const scaleW = 1 + t * ((st.cardRect.width / (w / 3)) * 0.35);
+      const pw = Math.max(2, cellW * scaleW * (0.65 + arc * 0.9));
+      const ph = Math.max(1.8, cellH * (0.65 + (1 - arc) * 0.2));
 
+      // Fade out neatly right as the card itself takes over (t > 0.72)
+      const fadeOut = localRaw > 0.72 ? Math.max(0, 1 - (localRaw - 0.72) / 0.28) : 1;
+      const alpha = Math.min(1, inkStrength * 1.25) * fadeOut;
       if (alpha < 0.03) continue;
 
-      // Horizontal streak width stretches mid-flight like the portrait's motion blur
-      const pw = Math.max(1.8, (p.streakW * 0.85) + arc * 7.5);
-      const ph = Math.max(1.5, cellH * 0.62);
-      octx.fillStyle = `rgba(${inkRGB},${alpha.toFixed(3)})`;
+      const rgb = isLight ? "17,17,21" : "242,242,245";
+      octx.fillStyle = `rgba(${rgb},${alpha.toFixed(3)})`;
       octx.fillRect(curX - pw * 0.5, curY - ph * 0.5, pw, ph);
     }
 
-    requestAnimationFrame(renderFrame);
+    requestAnimationFrame(render);
+  }
+
+  function cinematicScrollTo(targetY, durationMs = 1750) {
+    const startY = window.scrollY || window.pageYOffset;
+    const dist = targetY - startY;
+    const startT = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - startT) / durationMs);
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      window.scrollTo(0, startY + dist * e);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
 
   stage.addEventListener("pointermove", (e) => {
@@ -570,30 +602,32 @@ renderProjects("all");
   });
 
   dissolveBtn.addEventListener("click", () => {
-    // Ensure all 9 cards are visible so every portrait segment has a home
     const allChip = document.querySelector('.chip[data-filter="all"]');
     if (allChip && !allChip.classList.contains("active")) {
       allChip.click();
     }
     const projectsEl = document.getElementById("projects");
-    projectsEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (projectsEl) {
+      const targetY = projectsEl.getBoundingClientRect().top + window.scrollY - 90;
+      cinematicScrollTo(targetY, 1750);
+    }
   });
 
   replayBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    cinematicScrollTo(0, 1400);
   });
 
   window.addEventListener("scroll", updateScrollProgress, { passive: true });
   window.addEventListener("resize", () => {
-    resizeOverlay();
+    resize();
     updateScrollProgress();
   });
 
   img.onload = () => {
-    resizeOverlay();
+    resize();
     buildParticles();
     updateScrollProgress();
-    requestAnimationFrame(renderFrame);
+    requestAnimationFrame(render);
   };
   img.onerror = () => {
     stage.classList.add("no-canvas");
