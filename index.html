@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gedamo Tesema | Software Engineering Student & Developer</title>
+    <title>Gedamo Tesema | Software Engineering Student &amp; Developer</title>
     <meta
       name="description"
       content="Portfolio of Gedamo Tesema, Software Engineering student in Addis Ababa building full-stack web apps, Expo mobile apps, payments, and ESP32 IoT & robotics systems."
@@ -11,6 +11,9 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- Fixed viewport overlay canvas for pixel-dissolve-to-projects flight -->
+    <canvas id="dissolveOverlay" class="dissolve-overlay" aria-hidden="true"></canvas>
+
     <header class="nav-wrap">
       <nav class="nav" aria-label="Primary">
         <a href="#top" class="brand">
@@ -19,8 +22,8 @@
         </a>
 
         <div class="nav-links">
-          <a href="#about">About</a>
           <a href="#projects">Projects</a>
+          <a href="#about">About</a>
           <a href="#skills">Stack</a>
           <a href="#contact">Contact</a>
         </div>
@@ -38,55 +41,101 @@
     </header>
 
     <main id="top" class="container">
-      <!-- Hero -->
+      <!-- Split Editorial Hero with Interactive Pixel-Dissolve Portrait -->
       <section class="hero reveal">
-        <div class="status-pill">
-          <span class="pulse-dot"></span>
-          <span>Open to internships &amp; collaborations · Addis Ababa, Ethiopia</span>
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>Open to internships · Addis Ababa, Ethiopia</span>
+          </div>
+
+          <h1>
+            Building software that connects
+            <span class="accent-text">web, mobile, and hardware.</span>
+          </h1>
+
+          <p class="hero-sub">
+            I'm <strong>Gedamo Tesema</strong>, a Software Engineering student focused on
+            end-to-end systems: from TypeScript web apps and Expo mobile apps to
+            FastAPI computer-vision backends, payment integrations, and ESP32 IoT devices.
+          </p>
+
+          <div class="hero-actions">
+            <button id="dissolveBtn" class="btn btn-primary" type="button">
+              Dissolve into Projects
+            </button>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            <a
+              href="https://github.com/gedamotesema"
+              target="_blank"
+              rel="noreferrer"
+              class="btn btn-ghost"
+            >
+              GitHub ↗
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>9</strong>
+              <span>Featured builds</span>
+            </div>
+            <div class="stat">
+              <strong>Full-Stack</strong>
+              <span>Web · Mobile · API</span>
+            </div>
+            <div class="stat">
+              <strong>IoT &amp; ML</strong>
+              <span>ESP32 · OpenCV</span>
+            </div>
+            <div class="stat">
+              <strong>Payments</strong>
+              <span>Chapa gateway</span>
+            </div>
+          </div>
         </div>
 
-        <h1>
-          Building software that connects
-          <span class="accent-text">web, mobile, and hardware.</span>
-        </h1>
-
-        <p class="hero-sub">
-          I'm <strong>Gedamo Tesema</strong>, a Software Engineering student focused on
-          end-to-end systems: from TypeScript web apps and Expo mobile apps to
-          FastAPI computer-vision backends, payment integrations, and ESP32 IoT devices.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Explore Projects</a>
-          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-          <a
-            href="https://github.com/gedamotesema"
-            target="_blank"
-            rel="noreferrer"
-            class="btn btn-ghost"
-          >
-            GitHub ↗
-          </a>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat">
-            <strong>9+</strong>
-            <span>Shipped projects</span>
+        <div class="portrait-col">
+          <div id="portraitStage" class="portrait-stage">
+            <canvas id="portraitCanvas" aria-label="Interactive portrait of Gedamo Tesema that dissolves into 9 projects"></canvas>
+            <img
+              id="portraitFallback"
+              src="assets/portrait.jpg"
+              alt="Portrait of Gedamo Tesema"
+              class="portrait-fallback"
+            />
+            <div id="segmentGrid" class="segment-grid" aria-hidden="true"></div>
+            <div class="corner tl"></div>
+            <div class="corner tr"></div>
+            <div class="corner bl"></div>
+            <div class="corner br"></div>
           </div>
-          <div class="stat">
-            <strong>Full-Stack</strong>
-            <span>Web · Mobile · API</span>
-          </div>
-          <div class="stat">
-            <strong>IoT &amp; ML</strong>
-            <span>ESP32 · OpenCV</span>
-          </div>
-          <div class="stat">
-            <strong>Payments</strong>
-            <span>Chapa integration</span>
+          <div class="portrait-caption">
+            <span id="portraitHint">Hover to scatter · Scroll to dissolve into 9 projects</span>
+            <button id="replayBtn" class="link-mini" type="button" hidden>Reassemble</button>
           </div>
         </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="section reveal">
+        <div class="section-head row-head">
+          <div>
+            <span class="eyebrow">Selected Work</span>
+            <h2>9 Segments. 9 Projects.</h2>
+            <p class="section-sub">
+              Each section of the portrait maps directly to one project. Click any card for details.
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="chip active" data-filter="all" type="button">All</button>
+            <button class="chip" data-filter="fullstack" type="button">Full-Stack</button>
+            <button class="chip" data-filter="iot" type="button">IoT &amp; Robotics</button>
+            <button class="chip" data-filter="academic" type="button">Academic</button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
       </section>
 
       <!-- About -->
@@ -129,24 +178,6 @@
             </p>
           </article>
         </div>
-      </section>
-
-      <!-- Projects -->
-      <section id="projects" class="section reveal">
-        <div class="section-head row-head">
-          <div>
-            <span class="eyebrow">Selected Work</span>
-            <h2>Featured Projects</h2>
-          </div>
-          <div class="filter-bar" role="tablist" aria-label="Filter projects">
-            <button class="chip active" data-filter="all" type="button">All</button>
-            <button class="chip" data-filter="fullstack" type="button">Full-Stack</button>
-            <button class="chip" data-filter="iot" type="button">IoT &amp; Robotics</button>
-            <button class="chip" data-filter="academic" type="button">Academic</button>
-          </div>
-        </div>
-
-        <div id="projectsGrid" class="projects-grid"></div>
       </section>
 
       <!-- Tech Stack -->
