@@ -1,216 +1,285 @@
-// Typed Text Effect
-const typedStrings = [
-  "Software Engineer.",
-  "Digitization Manager.",
-  "AI Enthusiast.",
-  "Building crypto trading bots.",
-  "cyrpto analysis and trading signals.",
+const PROJECTS = [
+  {
+    id: "yastewawku",
+    title: "Yastewawku",
+    category: "fullstack",
+    categoryLabel: "Full-Stack",
+    summary:
+      "Ethiopian micro-creator marketing platform built as a TypeScript monorepo with a live brand dashboard deployed on Vercel.",
+    highlights: [
+      "Monorepo workspaces covering backend API, brand dashboard, creator miniapp, and creator portal.",
+      "End-to-end automated verification with Playwright test suites.",
+      "Live brand dashboard hosted on Vercel.",
+    ],
+    tags: ["TypeScript", "Node.js", "React", "Monorepo", "Playwright"],
+    repoUrl: "https://github.com/gedamotesema/Yastewawku",
+    demoUrl: "https://yastewawku-brand.vercel.app",
+  },
+  {
+    id: "digital-edir",
+    title: "Digital-Edir",
+    category: "fullstack",
+    categoryLabel: "Full-Stack",
+    summary:
+      "Production-ready management platform for Ethiopian Edir mutual-aid associations covering members, contributions, disbursements, and analytics.",
+    highlights: [
+      "Clean layered backend architecture with Node.js, Express, MongoDB, Zod validation, JWT auth, Helmet, and rate limiting.",
+      "React + Vite + Tailwind CSS web dashboard with API documentation.",
+      "Containerized deployment setup with Docker Compose and DevOps guide.",
+    ],
+    tags: ["TypeScript", "Express", "MongoDB", "React", "Docker"],
+    repoUrl: "https://github.com/gedamotesema/Digital-Edir",
+  },
+  {
+    id: "campus-patrol-robot",
+    title: "Campus Patrol Robot",
+    category: "iot",
+    categoryLabel: "IoT & Robotics",
+    summary:
+      "Offline-first patrol robot combining dual ESP32 firmware, FastAPI + OpenCV inference, an interactive Three.js 3D twin, and an Expo Android app.",
+    highlights: [
+      "Four real-time road detections with SQLite incident storage, review workflow, and CSV/PDF exports.",
+      "Live dual ultrasonic radar and MPU6050 tilt telemetry rendered on a 3D robot twin.",
+      "Role-based auth (admin/guard) with scrypt hashing, password change, and Expo mobile monitoring.",
+    ],
+    tags: ["Python", "FastAPI", "React", "Three.js", "Expo", "ESP32", "OpenCV"],
+    repoUrl: "https://github.com/gedamotesema/campus-patrol-robot",
+    isPrivateNote: "Private repo",
+  },
+  {
+    id: "edir-chapa",
+    title: "Edir Chapa Integration",
+    category: "fullstack",
+    categoryLabel: "Full-Stack",
+    summary:
+      "Digital monthly contribution collection system for Edir groups integrated with the Chapa payment gateway.",
+    highlights: [
+      "Express API handling contribution tracking and Chapa checkout flows.",
+      "Includes environment template and Render deployment configuration.",
+    ],
+    tags: ["JavaScript", "Node.js", "Express", "Chapa API"],
+    repoUrl: "https://github.com/gedamotesema/Edir-chapa_intg",
+  },
+  {
+    id: "wachemo-weather",
+    title: "Wachemo Weather Station",
+    category: "iot",
+    categoryLabel: "IoT & Robotics",
+    summary:
+      "IoT weather monitoring station for Wachemo University using ESP32 sensors, a Node.js backend, React dashboard, and Expo mobile app.",
+    highlights: [
+      "Reads temperature, humidity, and pressure from DHT11 and BMP280 sensors.",
+      "End-to-end delivery from microcontroller to web and mobile interfaces.",
+    ],
+    tags: ["ESP32", "DHT11", "BMP280", "Node.js", "React", "Expo"],
+    repoUrl: "https://github.com/gedamotesema/Wachemo-weather-station",
+  },
+  {
+    id: "property-broker",
+    title: "Online House & Property Broker System",
+    category: "academic",
+    categoryLabel: "Full-Stack Web",
+    summary:
+      "Web platform for property listings, broker and user dashboards, messaging, and account management.",
+    highlights: [
+      "Role-specific admin and user dashboards with property management workflows.",
+      "In-app messaging, profile settings, and password reset backed by SQL.",
+    ],
+    tags: ["PHP", "SQL", "JavaScript", "HTML", "CSS"],
+    repoUrl: "https://github.com/gedamotesema/ONLINE-HOUSE-AND-PROPERTY-BROKER-SYSTEM-",
+  },
+  {
+    id: "truth",
+    title: "TRUTH",
+    category: "fullstack",
+    categoryLabel: "Full-Stack",
+    summary:
+      "Modern web application built with Next.js and TypeScript with deployment guide included.",
+    highlights: [
+      "Structured with Next.js App Router, TypeScript, and ESLint.",
+    ],
+    tags: ["Next.js", "TypeScript", "React"],
+    repoUrl: "https://github.com/gedamotesema/TRUTH",
+  },
+  {
+    id: "java-stp",
+    title: "Property Management Domain (Java)",
+    category: "academic",
+    categoryLabel: "Academic",
+    summary:
+      "Object-oriented property management system with invoices, receipts, notifications, and unit tests in Java.",
+    highlights: [
+      "Models brokers, landlords, tenants, transactions, reports, and notifications.",
+      "Includes unit test classes for Landlord and Tenant logic.",
+    ],
+    tags: ["Java", "OOP", "Unit Testing"],
+    repoUrl: "https://github.com/gedamotesema/Software-tools-and-practices-project",
+  },
+  {
+    id: "cloud-lab",
+    title: "Cloud Computing Lab",
+    category: "academic",
+    categoryLabel: "Academic",
+    summary:
+      "Static website hosted on GitHub Pages demonstrating web hosting, storage-as-a-service, and CloudSim simulation.",
+    highlights: [
+      "Demonstrates practical cloud concepts in a lightweight hosted site.",
+    ],
+    tags: ["HTML", "GitHub Pages", "CloudSim"],
+    repoUrl: "https://github.com/gedamotesema/cloud-lab-group01",
+  },
 ];
 
-let typedIndex = 0,
-    charIndex = 0,
-    typingSpeed = 80,
-    deletingSpeed = 40,
-    pauseDelay = 1500,
-    isDeleting = false;
+const grid = document.getElementById("projectsGrid");
+const chips = document.querySelectorAll(".chip");
+const modal = document.getElementById("projectModal");
+const modalClose = document.getElementById("modalClose");
+const toastEl = document.getElementById("toast");
 
-const typedTextEl = document.getElementById('typed-text');
-
-function type() {
-  const currentString = typedStrings[typedIndex];
-  if (!isDeleting) {
-    typedTextEl.textContent = currentString.substring(0, charIndex + 1);
-    charIndex++;
-    if (charIndex === currentString.length) {
-      isDeleting = true;
-      setTimeout(type, pauseDelay);
-    } else {
-      setTimeout(type, typingSpeed);
-    }
-  } else {
-    typedTextEl.textContent = currentString.substring(0, charIndex - 1);
-    charIndex--;
-    if (charIndex === 0) {
-      isDeleting = false;
-      typedIndex = (typedIndex + 1) % typedStrings.length;
-      setTimeout(type, typingSpeed);
-    } else {
-      setTimeout(type, deletingSpeed);
-    }
-  }
+function badgeClass(category) {
+  if (category === "iot") return "badge iot";
+  if (category === "academic") return "badge academic";
+  return "badge";
 }
-type();
 
-// Smooth scroll + nav active highlight
-const navLinks = document.querySelectorAll('#navbar a');
-const sections = [...navLinks].map(link => document.querySelector(link.getAttribute('href')));
-window.addEventListener('scroll', () => {
-  let scrollPos = window.scrollY + window.innerHeight / 3;
-  sections.forEach((section, idx) => {
-    if (section.offsetTop <= scrollPos && section.offsetTop + section.offsetHeight > scrollPos) {
-      navLinks.forEach(link => link.classList.remove('active'));
-      navLinks[idx].classList.add('active');
-    }
-  });
-});
+function renderProjects(filter = "all") {
+  const list = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  grid.innerHTML = "";
 
-navLinks.forEach(link => {
-  link.addEventListener('click', e => {
-    e.preventDefault();
-    const target = document.querySelector(link.getAttribute('href'));
-    target.scrollIntoView({behavior: 'smooth'});
-  });
-});
+  list.forEach((p) => {
+    const card = document.createElement("article");
+    card.className = "project-card";
+    card.tabIndex = 0;
 
-// Skills radial progress circles creation and animation
-const skillsData = [
-  { skill: "PHP / Laravel", percent: 85 },
-  { skill: "JavaScript / Frontend", percent: 80 },
-  { skill: "MySQL / Databases", percent: 78 },
-  { skill: "Linux / DevOps", percent: 70 },
-  { skill: "Team Leadership", percent: 85 },
-];
+    const tagHtml = p.tags.slice(0, 4).map((t) => `<span>${t}</span>`).join("");
+    const privBadge = p.isPrivateNote ? `<span class="badge private">${p.isPrivateNote}</span>` : "";
+    const demoLink = p.demoUrl
+      ? `<a href="${p.demoUrl}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">Live ↗</a>`
+      : "";
 
-const skillsContainer = document.querySelector('.skills-container');
+    card.innerHTML = `
+      <div class="project-top">
+        <span class="${badgeClass(p.category)}">${p.categoryLabel}</span>
+        ${privBadge}
+      </div>
+      <h3>${p.title}</h3>
+      <p>${p.summary}</p>
+      <div class="tag-list">${tagHtml}</div>
+      <div class="project-foot">
+        <span>Details →</span>
+        <div class="project-foot-links">
+          ${demoLink}
+          <a href="${p.repoUrl}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">Code ↗</a>
+        </div>
+      </div>
+    `;
 
-skillsData.forEach(({skill, percent}) => {
-  const skillCircle = document.createElement('div');
-  skillCircle.classList.add('skill-circle');
-  skillCircle.setAttribute('tabindex', '0');
-
-  skillCircle.innerHTML = `
-    <svg width="140" height="140" viewBox="0 0 140 140">
-      <circle class="bg" cx="70" cy="70" r="70" />
-      <circle class="fg" cx="70" cy="70" r="70" />
-    </svg>
-    <div class="percent">${percent}%</div>
-    <div class="skill-label">${skill}</div>
-  `;
-  skillsContainer.appendChild(skillCircle);
-
-  // Animate circle stroke offset after DOM insert
-  const fgCircle = skillCircle.querySelector('circle.fg');
-  const radius = fgCircle.r.baseVal.value;
-  const circumference = 2 * Math.PI * radius;
-  fgCircle.style.strokeDasharray = circumference;
-  fgCircle.style.strokeDashoffset = circumference;
-
-  setTimeout(() => {
-    const offset = circumference - (percent / 100) * circumference;
-    fgCircle.style.strokeDashoffset = offset;
-  }, 200);
-});
-
-// Contact form validation & feedback
-const form = document.getElementById('contactForm');
-const formMessage = form.querySelector('.form-message');
-
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const name = form.name.value.trim();
-  const email = form.email.value.trim();
-  const message = form.message.value.trim();
-
-  if (!name || !email || !message) {
-    formMessage.textContent = 'Please fill all fields.';
-    return;
-  }
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(email)) {
-    formMessage.textContent = 'Please enter a valid email.';
-    return;
-  }
-
-  formMessage.textContent = 'Message sent! Thank you.';
-  form.reset();
-});
-
-// PARTICLES BACKGROUND
-
-const canvas = document.getElementById('particles');
-const ctx = canvas.getContext('2d');
-let width, height, particles;
-
-function initCanvas() {
-  width = window.innerWidth;
-  height = window.innerHeight;
-  canvas.width = width;
-  canvas.height = height;
-  particles = [];
-  for (let i = 0; i < 100; i++) {
-    particles.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: Math.random() * 2 + 1,
-      speedX: (Math.random() - 0.5) * 0.3,
-      speedY: (Math.random() - 0.5) * 0.3,
-      alpha: Math.random() * 0.5 + 0.3
+    card.addEventListener("click", () => openModal(p));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModal(p);
+      }
     });
+    grid.appendChild(card);
+  });
+}
+
+function openModal(project) {
+  document.getElementById("modalCategory").className = badgeClass(project.category);
+  document.getElementById("modalCategory").textContent = project.isPrivateNote
+    ? `${project.categoryLabel} · ${project.isPrivateNote}`
+    : project.categoryLabel;
+  document.getElementById("modalTitle").textContent = project.title;
+  document.getElementById("modalDesc").textContent = project.summary;
+  document.getElementById("modalHighlights").innerHTML = project.highlights
+    .map((h) => `<li>${h}</li>`)
+    .join("");
+  document.getElementById("modalTags").innerHTML = project.tags
+    .map((t) => `<span>${t}</span>`)
+    .join("");
+
+  const links = [];
+  if (project.demoUrl) {
+    links.push(`<a class="btn btn-primary" href="${project.demoUrl}" target="_blank" rel="noreferrer">Live Demo ↗</a>`);
   }
+  links.push(
+    `<a class="btn ${project.demoUrl ? "btn-secondary" : "btn-primary"}" href="${project.repoUrl}" target="_blank" rel="noreferrer">View on GitHub ↗</a>`
+  );
+  document.getElementById("modalLinks").innerHTML = links.join("");
+
+  modal.hidden = false;
 }
 
-function drawParticles() {
-  ctx.clearRect(0, 0, width, height);
-  particles.forEach(p => {
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(0, 255, 213, ${p.alpha})`;
-    ctx.fill();
+function closeModal() {
+  modal.hidden = true;
+}
 
-    // Move
-    p.x += p.speedX;
-    p.y += p.speedY;
+modalClose.addEventListener("click", closeModal);
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) closeModal();
+});
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !modal.hidden) closeModal();
+});
 
-    // Wrap around
-    if (p.x > width) p.x = 0;
-    else if (p.x < 0) p.x = width;
-    if (p.y > height) p.y = 0;
-    else if (p.y < 0) p.y = height;
+chips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    chips.forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    renderProjects(chip.dataset.filter);
   });
-
-  requestAnimationFrame(drawParticles);
-}
-
-window.addEventListener('resize', () => {
-  initCanvas();
-});
-initCanvas();// === Scroll Progress Bar ===
-window.addEventListener('scroll', () => {
-  const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
-  document.getElementById('scrollProgress').style.width = `${scrolled}%`;
 });
 
-// === Dark / Light Mode Toggle ===
-const themeToggle = document.getElementById('themeToggle');
-const currentTheme = localStorage.getItem('theme');
-
-if (currentTheme === 'light') {
-  document.body.classList.add('light');
-  themeToggle.checked = true;
+// Copy email helper
+let toastTimer = null;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.hidden = true;
+  }, 2400);
 }
 
-themeToggle.addEventListener('change', () => {
-  if (themeToggle.checked) {
-    document.body.classList.add('light');
-    localStorage.setItem('theme', 'light');
-  } else {
-    document.body.classList.remove('light');
-    localStorage.setItem('theme', 'dark');
+document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+  const email = "tesemagedamo@gmail.com";
+  try {
+    await navigator.clipboard.writeText(email);
+    showToast("Copied tesemagedamo@gmail.com");
+  } catch {
+    showToast(email);
   }
 });
 
-// === Signal Card 3D Tilt Hover ===
-document.querySelectorAll('.signal-card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const { left, top, width, height } = card.getBoundingClientRect();
-    const x = (e.clientX - left) / width - 0.5;
-    const y = (e.clientY - top) / height - 0.5;
-    card.style.transform = `rotateX(${y * 10}deg) rotateY(${x * 10}deg)`;
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = 'rotateX(0) rotateY(0)';
-  });
+// Theme toggle (dark default)
+const themeBtn = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  document.body.classList.toggle("light", isLight);
+  themeIcon.textContent = isLight ? "☾" : "☀";
+}
+applyTheme(localStorage.getItem("gt_theme") || "dark");
+themeBtn.addEventListener("click", () => {
+  const next = document.body.classList.contains("light") ? "dark" : "light";
+  localStorage.setItem("gt_theme", next);
+  applyTheme(next);
 });
 
-drawParticles();
+// Scroll reveal
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
+document.getElementById("year").textContent = String(new Date().getFullYear());
+renderProjects("all");
