@@ -482,10 +482,155 @@ const io = new IntersectionObserver(
   },
   { threshold: 0.12 }
 );
-document.querySelectorAll(".reveal").forEach((el, i) => {
-  el.style.setProperty("--reveal-delay", `${Math.min(i % 4, 3) * 70}ms`);
+document.querySelectorAll(".reveal, [data-reveal='text']").forEach((el, i) => {
+  if (el.classList.contains("reveal")) {
+    el.style.setProperty("--reveal-delay", `${Math.min(i % 4, 3) * 70}ms`);
+  }
   io.observe(el);
 });
+
+// ---------- Quick Editorial Splash Curtain (once per session) ----------
+const curtain = document.getElementById("curtain");
+if (curtain) {
+  if (reducedMotion || sessionStorage.getItem("gt_curtain_seen")) {
+    curtain.remove();
+  } else {
+    sessionStorage.setItem("gt_curtain_seen", "1");
+    setTimeout(() => {
+      curtain.classList.add("is-done");
+      setTimeout(() => curtain.remove(), 700);
+    }, 560);
+  }
+}
+
+// ---------- Pinned Horizontal Case-Studies Showcase Reel ----------
+const REEL_IDS = ["campus-patrol-robot", "yastewawku", "digital-edir", "wachemo-weather"];
+const reelSection = document.getElementById("reelSection");
+const reelTrack = document.getElementById("reelTrack");
+const reelCount = document.getElementById("reelCount");
+const reelBar = document.getElementById("reelBar");
+const reelViewport = document.querySelector(".reel-viewport");
+
+let reelCards = [];
+if (reelTrack) {
+  const featured = REEL_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
+  featured.forEach((p, idx) => {
+    const toneClass = p.tone === "gold" ? "" : `tone-${p.tone}`;
+    const card = document.createElement("article");
+    card.className = `reel-card ${idx === 0 ? "is-active" : ""}`;
+    card.tabIndex = 0;
+    card.innerHTML = `
+      <div class="reel-media ${toneClass}">
+        <span class="reel-media-num">0${idx + 1}</span>
+        <div class="reel-media-icon">${ICONS[p.icon] || ICONS.layers}</div>
+        <span class="proj-arrow" aria-hidden="true">↗</span>
+      </div>
+      <div class="reel-body">
+        <h3>${p.title}</h3>
+        <span class="reel-badge">${p.badge}</span>
+        <p>${p.summary}</p>
+        <div class="tag-row">
+          ${p.tags.slice(0, 4).map((t) => `<span>${t}</span>`).join("")}
+        </div>
+      </div>
+    `;
+    card.addEventListener("click", () => openProject(p));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openProject(p);
+      }
+    });
+    reelTrack.appendChild(card);
+  });
+  reelCards = Array.from(reelTrack.children);
+}
+
+let reelMaxShift = 0;
+function setupReelGeometry() {
+  if (!reelSection || !reelTrack || !reelViewport) return;
+  const isDesktop = window.innerWidth > 820 && !reducedMotion;
+  if (isDesktop && reelCards.length > 1) {
+    reelSection.classList.add("is-pinned");
+    reelMaxShift = Math.max(0, reelTrack.scrollWidth - reelViewport.clientWidth);
+    reelSection.style.height = `${Math.round(window.innerHeight + reelMaxShift * 1.1)}px`;
+  } else {
+    reelSection.classList.remove("is-pinned");
+    reelSection.style.height = "";
+    reelTrack.style.transform = "";
+    reelMaxShift = 0;
+  }
+}
+
+function updateReelOnScroll() {
+  if (!reelSection || !reelSection.classList.contains("is-pinned") || reelMaxShift <= 0) return;
+  const rect = reelSection.getBoundingClientRect();
+  const total = Math.max(1, rect.height - window.innerHeight);
+  const progress = Math.max(0, Math.min(1, -rect.top / total));
+  reelTrack.style.transform = `translate3d(${(-progress * reelMaxShift).toFixed(1)}px, 0, 0)`;
+
+  const activeIdx = Math.min(reelCards.length - 1, Math.round(progress * (reelCards.length - 1)));
+  reelCards.forEach((c, i) => c.classList.toggle("is-active", i === activeIdx));
+  if (reelCount) reelCount.textContent = `0${activeIdx + 1} / 0${reelCards.length}`;
+  if (reelBar) reelBar.style.transform = `scaleX(${Math.max(0.18, progress).toFixed(3)})`;
+}
+
+if (reelViewport) {
+  reelViewport.addEventListener("scroll", () => {
+    if (reelSection.classList.contains("is-pinned") || reelCards.length === 0) return;
+    const step = reelCards[0].getBoundingClientRect().width + 14;
+    const idx = Math.max(0, Math.min(reelCards.length - 1, Math.round(reelViewport.scrollLeft / step)));
+    if (reelCount) reelCount.textContent = `0${idx + 1} / 0${reelCards.length}`;
+    if (reelBar) reelBar.style.transform = `scaleX(${((idx + 1) / reelCards.length).toFixed(3)})`;
+  }, { passive: true });
+}
+
+// ---------- Scroll-Linked Fidel Drift & To-Top Progress Ring ----------
+const fidelGlyphs = Array.from(document.querySelectorAll(".fidel-field span"));
+const toTopBtn = document.getElementById("toTopBtn");
+const toTopRing = document.getElementById("toTopRing");
+const RING_CIRC = 132;
+
+if (toTopBtn) {
+  toTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  });
+}
+
+let scrollTicking = false;
+function updateScrollFX() {
+  scrollTicking = false;
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const progress = Math.max(0, Math.min(1, window.scrollY / max));
+
+  if (toTopBtn) toTopBtn.classList.toggle("is-visible", window.scrollY > 360);
+  if (toTopRing) toTopRing.style.strokeDashoffset = (RING_CIRC * (1 - progress)).toFixed(1);
+
+  if (!reducedMotion) {
+    const sy = window.scrollY;
+    fidelGlyphs.forEach((g) => {
+      const speed = parseFloat(g.dataset.speed || "0.06");
+      const y = (sy * speed).toFixed(1);
+      g.style.transform = `translate3d(0, ${y}px, 0)`;
+    });
+    updateReelOnScroll();
+  }
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    scrollTicking = true;
+    requestAnimationFrame(updateScrollFX);
+  }
+}, { passive: true });
+
+window.addEventListener("resize", () => {
+  setupReelGeometry();
+  updateScrollFX();
+});
+
+setupReelGeometry();
+updateScrollFX();
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
@@ -537,7 +682,7 @@ if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").ma
     if (!target || !(target instanceof Element)) return "default";
     if (target.closest("input, textarea, select, [contenteditable='true']")) return "text";
     if (target.closest(".proj-card a, .proj-card button")) return "hover";
-    if (target.closest(".proj-card")) return "card";
+    if (target.closest(".proj-card, .reel-card")) return "card";
     if (target.closest("a, button, .tab-btn, .filter-pill, .theme-btn, .contact-line, .skill-chip, .dossier-card")) {
       return "hover";
     }
