@@ -559,7 +559,7 @@ h2 {
   font-weight: 600;
 }
 
-/* Portrait Print Frame */
+/* Portrait Print Plate (tuned warm sepia-espresso bento frame) */
 .portrait-frame-wrap {
   position: relative;
   display: flex;
@@ -573,21 +573,37 @@ h2 {
   width: 100%;
   max-width: 390px;
   aspect-ratio: 4 / 4.25;
-  padding: 12px;
-  border-radius: 6px;
-  background: var(--paper);
-  box-shadow: var(--shadow-lg);
+  padding: 0;
+  border-radius: 28px;
+  background: #231a13;
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(212, 163, 79, 0.24);
   transform-style: preserve-3d;
-  transition: transform 0.25s var(--ease);
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
 }
 
+/* Warm museum inner hairline frame */
 .portrait-plate::before {
   content: "";
   position: absolute;
-  inset: -10px;
-  border: 1px solid rgba(212, 163, 79, 0.35);
-  border-radius: 8px;
+  inset: 10px;
+  border: 1px solid rgba(212, 163, 79, 0.38);
+  border-radius: 20px;
   pointer-events: none;
+  z-index: 3;
+}
+
+/* Warm gallery vignette melting cold paper edges into espresso */
+.portrait-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 72% 72% at 50% 38%, rgba(212, 163, 79, 0.08) 0%, transparent 58%, rgba(12, 9, 7, 0.56) 100%),
+    linear-gradient(180deg, rgba(12, 9, 7, 0.14) 0%, transparent 22%, transparent 72%, rgba(12, 9, 7, 0.48) 100%);
+  transition: opacity 0.45s var(--ease-out-expo);
 }
 
 .portrait-plate img {
@@ -596,18 +612,52 @@ h2 {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  border-radius: 2px;
-  filter: contrast(1.04);
+  border-radius: 28px;
+  filter: sepia(0.42) contrast(1.08) brightness(0.8) saturate(0.9);
+  transition: filter 0.55s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portrait-plate:hover {
+    box-shadow: var(--shadow-lift);
+  }
+  .portrait-plate:hover img {
+    filter: sepia(0.28) contrast(1.1) brightness(0.9) saturate(0.95);
+  }
+  .portrait-plate:hover::after {
+    opacity: 0.72;
+  }
+}
+
+/* Light (Teff Parchment) mode: engraving prints straight onto the page */
+body.parchment .portrait-plate {
+  background: #ede4d3;
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(169, 120, 34, 0.24);
+}
+
+body.parchment .portrait-plate::before {
+  border-color: rgba(169, 120, 34, 0.34);
+}
+
+body.parchment .portrait-plate::after {
+  background:
+    radial-gradient(ellipse 75% 75% at 50% 40%, transparent 56%, rgba(120, 86, 36, 0.16) 100%);
+}
+
+body.parchment .portrait-plate img {
+  mix-blend-mode: multiply;
+  filter: sepia(0.32) contrast(1.08) brightness(0.97) saturate(0.88);
 }
 
 .portrait-stamp {
   position: absolute;
-  bottom: -18px;
-  right: -14px;
+  bottom: -16px;
+  right: -12px;
+  z-index: 4;
   padding: 10px 14px;
-  border-radius: 14px;
-  background: var(--surface-hi);
-  border: 1px solid var(--line-hi);
+  border-radius: 16px;
+  background: var(--card-hi);
+  border: 1px solid rgba(212, 163, 79, 0.34);
   box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
@@ -2706,13 +2756,18 @@ dialog::backdrop {
   .portrait-plate {
     max-width: 100%;
     aspect-ratio: 4 / 3.7;
-    padding: 9px;
-    border-radius: 10px;
+    padding: 0;
+    border-radius: 24px;
+  }
+
+  .portrait-plate img,
+  .portrait-plate::after {
+    border-radius: 24px;
   }
 
   .portrait-plate::before {
-    inset: -6px;
-    border-radius: 14px;
+    inset: 8px;
+    border-radius: 17px;
   }
 
   .portrait-stamp {
