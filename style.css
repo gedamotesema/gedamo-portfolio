@@ -27,10 +27,21 @@
   --clay-soft: rgba(200, 92, 63, 0.16);
   --moss: #52845e;
   --moss-soft: rgba(82, 132, 94, 0.17);
+  --linen: #e9dec8;
+  --sand: #e6cbb3;
+  --sage-pale: #dde5d9;
 
-  --shadow-lg: 0 30px 90px rgba(0, 0, 0, 0.62);
-  --shadow-md: 0 16px 46px rgba(0, 0, 0, 0.42);
+  /* Two-tier bento surfaces */
+  --frame: #15100c;
+  --card: #1e1712;
+  --card-hi: #261e17;
+
+  --shadow-lg: 0 34px 80px -28px rgba(0, 0, 0, 0.72);
+  --shadow-md: 0 20px 44px -20px rgba(0, 0, 0, 0.56);
+  --shadow-lift: 0 28px 50px -22px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 163, 79, 0.3);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-ethiopic: "Noto Serif Ethiopic", "Nyala", "Abyssinica SIL", serif;
@@ -57,8 +68,12 @@ body.parchment {
   --clay-soft: rgba(176, 70, 43, 0.13);
   --moss: #336340;
   --moss-soft: rgba(51, 99, 64, 0.13);
-  --shadow-lg: 0 28px 70px rgba(34, 24, 14, 0.14);
-  --shadow-md: 0 12px 32px rgba(34, 24, 14, 0.08);
+  --frame: #fbf7ef;
+  --card: #ffffff;
+  --card-hi: #f5efe3;
+  --shadow-lg: 0 34px 72px -30px rgba(34, 24, 14, 0.22);
+  --shadow-md: 0 18px 36px -18px rgba(34, 24, 14, 0.14);
+  --shadow-lift: 0 26px 44px -20px rgba(34, 24, 14, 0.2), 0 0 0 1px rgba(169, 120, 34, 0.28);
   color-scheme: light;
 }
 
@@ -518,6 +533,43 @@ h2 {
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--ink-mute);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rotating Circular Heritage Seal */
+.heritage-stamp {
+  position: absolute;
+  top: -34px;
+  left: -34px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--gold);
+  border: 1px solid rgba(212, 163, 79, 0.45);
+  box-shadow: var(--shadow-md), inset 0 0 0 5px var(--bg), inset 0 0 0 6px rgba(212, 163, 79, 0.22);
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.heritage-stamp svg {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-mono);
+  animation: stamp-spin 16s linear infinite;
+}
+
+.heritage-stamp .stamp-center {
+  position: absolute;
+  font-size: 15px;
+  color: var(--clay);
+}
+
+@keyframes stamp-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .portrait-caption {
@@ -758,16 +810,17 @@ body.parchment .ibex-scrim {
 }
 
 .dossier-card {
-  padding: 20px 22px;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  padding: 22px 24px;
+  border-radius: 24px;
+  background: var(--card);
+  border: 0;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
 }
 
 .dossier-card:hover {
-  border-color: var(--gold);
-  transform: translateX(4px);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-4px);
 }
 
 .dossier-top {
@@ -937,14 +990,63 @@ body.parchment .ibex-scrim {
 .skill-panel {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 
 .skill-chip {
-  padding: 15px 16px;
-  border-radius: 15px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  --tile-accent: var(--gold);
+  --tile-ink: #140f08;
+  padding: 18px 16px;
+  border-radius: 22px;
+  background: var(--card);
+  border: 0;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    background 0.35s var(--ease-out-expo),
+    color 0.28s var(--ease-out-expo),
+    transform 0.45s var(--ease-out-expo),
+    box-shadow 0.45s var(--ease-out-expo);
+}
+
+.skill-chip[data-tone="clay"] {
+  --tile-accent: var(--clay);
+  --tile-ink: #faf5ec;
+}
+
+.skill-chip[data-tone="moss"] {
+  --tile-accent: var(--moss);
+  --tile-ink: #faf5ec;
+}
+
+.skill-chip[data-tone="linen"] {
+  --tile-accent: var(--linen);
+  --tile-ink: #140f08;
+}
+
+body.parchment .skill-chip[data-tone="linen"] .skill-icon-well {
+  background: rgba(169, 120, 34, 0.14);
+  color: #6b5122;
+}
+
+.skill-icon-well {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tile-accent) 18%, transparent);
+  color: var(--tile-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: grid;
+  place-items: center;
+  transition: transform 0.42s var(--ease-spring), background 0.32s var(--ease-out-expo), color 0.32s var(--ease-out-expo);
+}
+
+.skill-chip-copy {
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -952,13 +1054,34 @@ body.parchment .ibex-scrim {
 
 .skill-chip strong {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 650;
+  transition: color 0.25s var(--ease-out-expo);
 }
 
 .skill-chip span {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--ink-mute);
+  transition: color 0.25s var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skill-chip:hover {
+    background: var(--tile-accent);
+    color: var(--tile-ink);
+    transform: translateY(-6px);
+    box-shadow: 0 22px 36px -18px color-mix(in srgb, var(--tile-accent) 65%, transparent);
+  }
+
+  .skill-chip:hover .skill-icon-well {
+    background: rgba(255, 255, 255, 0.88);
+    color: #140f08;
+    transform: scale(1.1) rotate(-6deg);
+  }
+
+  .skill-chip:hover span {
+    color: color-mix(in srgb, var(--tile-ink) 78%, transparent);
+  }
 }
 
 /* ---------- CHAPTER III: MESOB (SELECTED PROJECTS) ---------- */
@@ -1044,25 +1167,31 @@ body.parchment .ibex-scrim {
   font-weight: 600;
 }
 
-/* Bento Project Cards with warm brass spotlight border */
+/* Bento Project Cards: Inset Plate + 3D Pointer Tilt + Spring Arrow */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
+  perspective: 1100px;
 }
 
 .proj-card {
   position: relative;
-  border-radius: 22px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 24px;
+  border-radius: 28px;
+  background: var(--card);
+  border: 0;
+  padding: 10px 10px 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
   cursor: pointer;
   overflow: hidden;
-  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  box-shadow: var(--shadow-md);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.45s var(--ease-out-expo),
+    box-shadow 0.45s var(--ease-out-expo),
+    background 0.3s var(--ease-out-expo);
 }
 
 .proj-card::before {
@@ -1071,29 +1200,188 @@ body.parchment .ibex-scrim {
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.28s var(--ease);
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 163, 79, 0.11), transparent 65%);
+  transition: opacity 0.32s var(--ease-out-expo);
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 163, 79, 0.14), transparent 65%);
 }
 
-.proj-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(212, 163, 79, 0.48);
-  box-shadow: var(--shadow-md);
-}
+@media (hover: hover) and (pointer: fine) {
+  .proj-card:hover {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+    box-shadow: var(--shadow-lift);
+  }
 
-.proj-card:hover::before {
-  opacity: 1;
+  .proj-card:hover::before {
+    opacity: 1;
+  }
+
+  .proj-card:hover .proj-plate-icon {
+    transform: scale(1.1) rotate(-5deg);
+  }
+
+  .proj-card:hover .proj-arrow {
+    background: var(--gold);
+    color: #140f08;
+    border-color: var(--gold);
+    transform: rotate(45deg) scale(1.08);
+  }
+
+  .proj-card:hover .proj-case-pill {
+    background: var(--gold);
+    color: #140f08;
+    border-color: var(--gold);
+  }
 }
 
 .proj-card.is-featured {
   grid-column: span 2;
-  background: var(--surface-hi);
+  background: var(--card-hi);
 }
 
-.proj-top {
+/* Inset Visual Plate inside Card Padding */
+.proj-plate {
+  position: relative;
+  height: 152px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #2d2316 0%, #4b381d 60%, #7d5b24 100%);
+}
+
+.proj-card.is-featured .proj-plate {
+  height: 184px;
+}
+
+.proj-plate.tone-clay {
+  background: linear-gradient(135deg, #2a1814 0%, #602b1f 58%, #b35237 100%);
+}
+
+.proj-plate.tone-moss {
+  background: linear-gradient(135deg, #132018 0%, #24402d 58%, #477552 100%);
+}
+
+body.parchment .proj-plate {
+  background: linear-gradient(135deg, #f1e3c4 0%, #e4ca93 100%);
+}
+
+body.parchment .proj-plate.tone-clay {
+  background: linear-gradient(135deg, #f2dfd6 0%, #e4b6a3 100%);
+}
+
+body.parchment .proj-plate.tone-moss {
+  background: linear-gradient(135deg, #e1eae0 0%, #c1d4c2 100%);
+}
+
+/* Subtle Ethiopian tilet diamond lattice watermark */
+.proj-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpolygon points='18,3 33,18 18,33 3,18' fill='none' stroke='%23f4eee4' stroke-width='0.7'/%3E%3Ccircle cx='18' cy='18' r='1.3' fill='%23f4eee4'/%3E%3C/svg%3E");
+  background-size: 36px 36px;
+}
+
+body.parchment .proj-plate::after {
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpolygon points='18,3 33,18 18,33 3,18' fill='none' stroke='%231b1510' stroke-width='0.7'/%3E%3Ccircle cx='18' cy='18' r='1.3' fill='%231b1510'/%3E%3C/svg%3E");
+}
+
+.proj-plate-icon {
+  position: relative;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(12, 9, 7, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f6efe2;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+body.parchment .proj-plate-icon {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(27, 21, 16, 0.12);
+  color: #1b1510;
+  box-shadow: 0 10px 22px rgba(27, 21, 16, 0.1);
+}
+
+.proj-plate .proj-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--gold);
+  color: #140f08;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.proj-card:nth-child(4n+2) .proj-plate .proj-badge {
+  background: var(--linen);
+  color: #140f08;
+}
+
+.proj-card:nth-child(4n+3) .proj-plate .proj-badge {
+  background: var(--clay);
+  color: #faf5ec;
+}
+
+.proj-card:nth-child(4n+4) .proj-plate .proj-badge {
+  background: var(--moss);
+  color: #faf5ec;
+}
+
+.proj-arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(12, 9, 7, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f4eee4;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.42s var(--ease-spring), background 0.28s var(--ease-out-expo), color 0.28s var(--ease-out-expo), border-color 0.28s var(--ease-out-expo);
+}
+
+body.parchment .proj-arrow {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(27, 21, 16, 0.14);
+  color: #1b1510;
+}
+
+.proj-body {
+  padding: 2px 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.proj-title-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 10px;
 }
 
@@ -1120,48 +1408,35 @@ body.parchment .ibex-scrim {
   border-color: rgba(82, 132, 94, 0.25);
 }
 
-.proj-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.proj-badge {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--line);
-  color: var(--ink-dim);
-}
-
-body.parchment .proj-badge {
-  background: rgba(0, 0, 0, 0.04);
-}
-
 .proj-idx {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--ink-mute);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 
 .proj-card h3 {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 500;
+  text-wrap: balance;
 }
 
 .proj-card.is-featured h3 {
-  font-size: 27px;
+  font-size: 26px;
 }
 
 .proj-card p {
   margin: 0;
-  font-size: 14px;
+  font-size: 13.75px;
+  line-height: 1.52;
   color: var(--ink-dim);
   flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .tag-row {
@@ -1172,7 +1447,7 @@ body.parchment .proj-badge {
 
 .tag-row span {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -1183,21 +1458,33 @@ body.parchment .proj-badge {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--gold);
 }
 
 .proj-foot-links {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   color: var(--ink-dim);
 }
 
 .proj-foot-links a:hover {
   color: var(--gold);
+}
+
+.proj-case-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-hi);
+  background: transparent;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.28s var(--ease-out-expo), color 0.28s var(--ease-out-expo), border-color 0.28s var(--ease-out-expo);
 }
 
 /* ---------- CHAPTER IV: INTERESTS & CONTACT ---------- */
@@ -1208,36 +1495,75 @@ body.parchment .proj-badge {
 .interests-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
   margin-bottom: 52px;
 }
 
+/* Color-blocked editorial cards in Ethiopian mineral palette */
 .interest-card {
-  padding: 20px;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  position: relative;
+  padding: 24px 22px;
+  border-radius: 26px;
+  border: 0;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 196px;
+  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
+}
+
+.interest-card:nth-child(1) {
+  background: var(--gold);
+  color: #140f08;
+}
+
+.interest-card:nth-child(2) {
+  background: var(--linen);
+  color: #140f08;
+}
+
+.interest-card:nth-child(3) {
+  background: var(--clay);
+  color: #faf5ec;
+}
+
+.interest-card:nth-child(4) {
+  background: var(--moss);
+  color: #faf5ec;
+}
+
+.interest-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
 }
 
 .interest-card small {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: var(--gold);
-  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.4;
+  margin-bottom: 18px;
 }
 
 .interest-card h3 {
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 650;
-  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 7px;
+  color: inherit;
 }
 
 .interest-card p {
   margin: 0;
   font-size: 13px;
-  color: var(--ink-dim);
+  line-height: 1.5;
+  color: currentColor;
+  opacity: 0.82;
 }
 
 .contact-panel {
@@ -1388,16 +1714,21 @@ dialog::backdrop {
   z-index: 120;
 }
 
-/* ---------- Scroll Reveal ---------- */
+/* ---------- Clip-Path Editorial Scroll Reveal ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transform: translateY(32px) scale(0.97);
+  clip-path: inset(16% 0 0 0 round 22px);
+  transition:
+    opacity 0.72s var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform 0.82s var(--ease-out-expo) var(--reveal-delay, 0ms),
+    clip-path 0.82s var(--ease-out-expo) var(--reveal-delay, 0ms);
 }
 
 .reveal.in {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  clip-path: inset(0 0 0 0 round 0px);
 }
 
 /* ---------- Responsive ---------- */
@@ -1463,8 +1794,10 @@ dialog::backdrop {
   .reveal {
     opacity: 1;
     transform: none;
+    clip-path: none;
     transition: none;
   }
+  .heritage-stamp svg,
   .marquee-track {
     animation: none;
   }
@@ -1813,6 +2146,10 @@ dialog::backdrop {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-color: rgba(212, 163, 79, 0.35);
+  }
+
+  .heritage-stamp {
+    display: none;
   }
 
   body.parchment .portrait-stamp {
@@ -2237,10 +2574,20 @@ dialog::backdrop {
     flex: 0 0 84vw;
     max-width: 340px;
     grid-column: auto;
-    padding: 20px;
-    border-radius: 22px;
+    padding: 9px 9px 16px;
+    border-radius: 26px;
     scroll-snap-align: start;
     gap: 12px;
+  }
+
+  .proj-plate,
+  .proj-card.is-featured .proj-plate {
+    height: 136px;
+    border-radius: 18px;
+  }
+
+  .proj-body {
+    padding: 2px 10px 0;
   }
 
   .proj-card:hover {
@@ -2249,17 +2596,32 @@ dialog::backdrop {
 
   .proj-card.is-featured h3,
   .proj-card h3 {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .proj-card p {
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.48;
   }
 
   .proj-foot {
-    padding-top: 11px;
-    font-size: 12.5px;
+    padding-top: 10px;
+    font-size: 12px;
+  }
+
+  .interest-card {
+    min-height: 158px;
+    padding: 16px 15px;
+    border-radius: 20px;
+  }
+
+  .interest-card small {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .interest-card h3 {
+    font-size: 15px;
   }
 
   #projDeckMeta {
