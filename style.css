@@ -1407,8 +1407,16 @@ dialog::backdrop {
   .coffee-grid,
   .mesob-intro,
   .contact-panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
+  }
+  .hero-grid > *,
+  .ibex-content > *,
+  .coffee-grid > *,
+  .mesob-intro > *,
+  .contact-panel > * {
+    min-width: 0;
+    max-width: 100%;
   }
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1766,7 +1774,17 @@ dialog::backdrop {
   }
 
   .hero-grid {
-    gap: 26px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .hero-grid > *,
+  .ibex-content > *,
+  .coffee-grid > *,
+  .mesob-intro > *,
+  .contact-panel > * {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .portrait-frame-wrap {
@@ -1848,8 +1866,9 @@ dialog::backdrop {
 
   .hero-actions .btn {
     min-height: 46px;
-    padding: 10px 14px;
-    font-size: 13.5px;
+    padding: 10px 10px;
+    font-size: 13px;
+    white-space: nowrap;
   }
 
   .hero-actions .btn-ghost {
@@ -1861,12 +1880,15 @@ dialog::backdrop {
   .hero-meta-strip {
     margin-top: 26px;
     padding-top: 16px;
+    width: 100%;
+    max-width: 100%;
     display: flex;
     overflow-x: auto;
     gap: 10px;
     scrollbar-width: none;
     padding-bottom: 4px;
     scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
   }
 
   .hero-meta-strip::-webkit-scrollbar {
@@ -1971,6 +1993,8 @@ dialog::backdrop {
   .ai-ledger {
     display: flex;
     overflow-x: auto;
+    width: calc(100% + 36px);
+    max-width: calc(100% + 36px);
     gap: 12px;
     padding: 4px 18px 10px;
     margin: 0 -18px;
@@ -1983,6 +2007,7 @@ dialog::backdrop {
     scroll-snap-type: x mandatory;
     scroll-padding-left: 18px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .ai-ledger::-webkit-scrollbar {
@@ -2097,10 +2122,13 @@ dialog::backdrop {
   .craft-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
+    width: calc(100% + 36px);
+    max-width: calc(100% + 36px);
     gap: 8px;
     margin: 14px -18px 18px;
     padding: 2px 18px 6px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .craft-tabs::-webkit-scrollbar {
@@ -2165,10 +2193,13 @@ dialog::backdrop {
   .filter-row {
     flex-wrap: nowrap;
     overflow-x: auto;
+    width: calc(100% + 36px);
+    max-width: calc(100% + 36px);
     gap: 8px;
     margin: 0 -18px;
     padding: 2px 18px 6px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .filter-row::-webkit-scrollbar {
@@ -2186,12 +2217,15 @@ dialog::backdrop {
   .projects-grid {
     display: flex;
     overflow-x: auto;
+    width: calc(100% + 36px);
+    max-width: calc(100% + 36px);
     gap: 14px;
     margin: 0 -18px;
     padding: 6px 18px 14px;
     scroll-snap-type: x mandatory;
     scroll-padding-left: 18px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .projects-grid::-webkit-scrollbar {
