@@ -452,3 +452,122 @@ const io = new IntersectionObserver(
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
+
+// ---------- Custom Ethiopian Tilet Cursor (Fine Pointer Only) ----------
+if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const core = document.createElement("div");
+  core.className = "tilet-cursor-core is-hidden";
+  core.setAttribute("aria-hidden", "true");
+
+  const ring = document.createElement("div");
+  ring.className = "tilet-cursor-ring is-hidden";
+  ring.setAttribute("aria-hidden", "true");
+
+  const label = document.createElement("span");
+  label.className = "tilet-cursor-label";
+  label.textContent = "View";
+  ring.appendChild(label);
+
+  document.body.appendChild(ring);
+  document.body.appendChild(core);
+  document.body.classList.add("has-custom-cursor");
+
+  let mx = window.innerWidth / 2;
+  let my = window.innerHeight / 2;
+  let rx = mx;
+  let ry = my;
+  let angle = 45;
+  let targetAngle = 45;
+  let visible = false;
+  let pressed = false;
+  let mode = "default"; // default | hover | card | media | text
+  let rafId = null;
+
+  function applyCursorState(nextMode) {
+    mode = nextMode;
+    targetAngle = mode === "hover" || mode === "card" ? 0 : 45;
+    core.classList.toggle("is-hover", mode === "hover");
+    core.classList.toggle("is-card", mode === "card");
+    core.classList.toggle("is-media", mode === "media");
+    core.classList.toggle("is-text", mode === "text");
+
+    ring.classList.toggle("is-hover", mode === "hover");
+    ring.classList.toggle("is-card", mode === "card");
+    ring.classList.toggle("is-media", mode === "media");
+    ring.classList.toggle("is-text", mode === "text");
+  }
+
+  function detectTargetMode(target) {
+    if (!target || !(target instanceof Element)) return "default";
+    if (target.closest("input, textarea, select, [contenteditable='true']")) return "text";
+    if (target.closest(".proj-card a, .proj-card button")) return "hover";
+    if (target.closest(".proj-card")) return "card";
+    if (target.closest("a, button, .tab-btn, .filter-pill, .theme-btn, .contact-line, .skill-chip, .dossier-card")) {
+      return "hover";
+    }
+    if (target.closest(".portrait-plate, .coffee-frame, .mesob-plate")) return "media";
+    return "default";
+  }
+
+  function renderFrame() {
+    rx += (mx - rx) * 0.17;
+    ry += (my - ry) * 0.17;
+    angle += (targetAngle - angle) * 0.2;
+
+    const coreScale = pressed ? 0.68 : 1;
+    const ringScale = pressed ? 0.84 : 1;
+
+    core.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%) rotate(45deg) scale(${coreScale})`;
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%) rotate(${angle.toFixed(2)}deg) scale(${ringScale})`;
+
+    const dist = Math.hypot(mx - rx, my - ry);
+    const angleDiff = Math.abs(targetAngle - angle);
+    if (dist > 0.2 || angleDiff > 0.2 || pressed) {
+      rafId = requestAnimationFrame(renderFrame);
+    } else {
+      angle = targetAngle;
+      rafId = null;
+    }
+  }
+
+  function scheduleRender() {
+    if (rafId === null) rafId = requestAnimationFrame(renderFrame);
+  }
+
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    mx = e.clientX;
+    my = e.clientY;
+    if (!visible) {
+      visible = true;
+      rx = mx;
+      ry = my;
+      core.classList.remove("is-hidden");
+      ring.classList.remove("is-hidden");
+    }
+    applyCursorState(detectTargetMode(e.target));
+    scheduleRender();
+  }, { passive: true });
+
+  document.addEventListener("pointerdown", () => {
+    pressed = true;
+    scheduleRender();
+  }, { passive: true });
+
+  document.addEventListener("pointerup", () => {
+    pressed = false;
+    scheduleRender();
+  }, { passive: true });
+
+  document.documentElement.addEventListener("mouseleave", () => {
+    visible = false;
+    core.classList.add("is-hidden");
+    ring.classList.add("is-hidden");
+  });
+
+  window.addEventListener("blur", () => {
+    visible = false;
+    core.classList.add("is-hidden");
+    ring.classList.add("is-hidden");
+  });
+}
