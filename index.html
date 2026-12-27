@@ -35,9 +35,34 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Ethiopic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=20261227-bento1" />
+  <link rel="stylesheet" href="style.css?v=20261227-scroll1" />
 </head>
 <body>
+  <!-- Quick Editorial Curtain Splash (session-once, skipped on reduced motion) -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-geez">ጌዳሞ ተሰማ</span>
+      <span class="curtain-sub">Addis Ababa · Portfolio</span>
+      <div class="curtain-line"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Ambient Parallax Ge'ez Fidel Field -->
+  <div class="fidel-field" aria-hidden="true">
+    <span data-speed="0.06" style="top:8%; left:4%;">ዋ</span>
+    <span data-speed="-0.09" style="top:16%; right:6%;">ል</span>
+    <span data-speed="0.11" style="top:29%; left:10%;">ያ</span>
+    <span data-speed="-0.07" style="top:38%; right:11%;">ጀ</span>
+    <span data-speed="0.08" style="top:49%; left:3%;">በ</span>
+    <span data-speed="-0.12" style="top:56%; right:4%;">ና</span>
+    <span data-speed="0.1" style="top:68%; left:8%;">መ</span>
+    <span data-speed="-0.08" style="top:74%; right:9%;">ሶ</span>
+    <span data-speed="0.07" style="top:85%; left:5%;">ብ</span>
+    <span data-speed="-0.1" style="top:92%; right:7%;">ጌ</span>
+    <span data-speed="0.09" style="top:24%; left:48%;">ዳ</span>
+    <span data-speed="-0.06" style="top:61%; left:52%;">ሞ</span>
+  </div>
+
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-rail" aria-hidden="true"><div class="scroll-bar" id="scrollBar"></div></div>
 
@@ -171,7 +196,7 @@
             <span>01 / High Ground</span>
             <span class="geez-mark">ዋልያ</span>
           </div>
-          <h2>Built to see <em>further</em> from higher ground.</h2>
+          <h2 data-reveal="text">Built to see <em>further</em> from higher ground.</h2>
           <p>
             Endemic to Ethiopia's Simien Mountains, the Walia Ibex thrives where terrain
             gets steep and visibility matters. That is how I approach AI engineering and
@@ -239,7 +264,7 @@
               <span>02 / Craft &amp; Discipline</span>
               <span class="geez-mark">ጀበና</span>
             </div>
-            <h2>Code shaped by <em>ritual</em> and real work.</h2>
+            <h2 data-reveal="text">Code shaped by <em>ritual</em> and real work.</h2>
             <p>
               An Ethiopian coffee ceremony cannot be rushed. Roasting, pouring, and sharing
               demand care at every step. I bring that same patience to software engineering:
@@ -338,9 +363,55 @@
           <div id="skillPanel" class="skill-panel"></div>
         </div>
       </div>
+
+      <!-- Tilted Edge-Masked Skills Ticker -->
+      <div class="skills-ticker-wrap" aria-hidden="true">
+        <div class="skills-ticker">
+          <div class="skills-ticker-track">
+            <span>Python</span><span class="sep">◆</span><span>OpenCV</span><span class="sep">◆</span>
+            <span>PyTorch</span><span class="sep">◆</span><span>YOLO</span><span class="sep">◆</span>
+            <span>FastAPI</span><span class="sep">◆</span><span>TypeScript</span><span class="sep">◆</span>
+            <span>React</span><span class="sep">◆</span><span>Next.js</span><span class="sep">◆</span>
+            <span>Expo Mobile</span><span class="sep">◆</span><span>Three.js</span><span class="sep">◆</span>
+            <span>Node.js</span><span class="sep">◆</span><span>GraphQL</span><span class="sep">◆</span>
+            <span>MongoDB</span><span class="sep">◆</span><span>ESP32</span><span class="sep">◆</span>
+            <span>Chapa API</span><span class="sep">◆</span>
+            <span>Python</span><span class="sep">◆</span><span>OpenCV</span><span class="sep">◆</span>
+            <span>PyTorch</span><span class="sep">◆</span><span>YOLO</span><span class="sep">◆</span>
+            <span>FastAPI</span><span class="sep">◆</span><span>TypeScript</span><span class="sep">◆</span>
+            <span>React</span><span class="sep">◆</span><span>Next.js</span><span class="sep">◆</span>
+            <span>Expo Mobile</span><span class="sep">◆</span><span>Three.js</span><span class="sep">◆</span>
+            <span>Node.js</span><span class="sep">◆</span><span>GraphQL</span><span class="sep">◆</span>
+            <span>MongoDB</span><span class="sep">◆</span><span>ESP32</span><span class="sep">◆</span>
+            <span>Chapa API</span><span class="sep">◆</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <div class="tilet-band thin" aria-hidden="true"></div>
+
+    <!-- Pinned Horizontal Showcase Reel (Desktop scroll-linked, Mobile swipe) -->
+    <section class="reel-section" id="reelSection" aria-label="Featured Case Studies">
+      <div class="reel-sticky">
+        <div class="wrap reel-head">
+          <div>
+            <div class="eyebrow">
+              <span>Selected Highlights</span>
+              <span class="geez-mark">ምርጥ</span>
+            </div>
+            <h2 data-reveal="text">Signature <em>builds</em> in motion.</h2>
+          </div>
+          <div class="reel-hud">
+            <span class="reel-count" id="reelCount">01 / 04</span>
+            <div class="reel-progress" aria-hidden="true"><span id="reelBar"></span></div>
+          </div>
+        </div>
+        <div class="reel-viewport">
+          <div class="reel-track" id="reelTrack"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- 03: CHAPTER III - MESOB (SHARED TABLE / SELECTED PROJECTS) -->
     <section id="projects" class="chapter-mesob">
@@ -355,7 +426,7 @@
               <span>03 / The Shared Table</span>
               <span class="geez-mark">መሶብ</span>
             </div>
-            <h2>Work laid out to be <em>shared</em>.</h2>
+            <h2 data-reveal="text">Work laid out to be <em>shared</em>.</h2>
             <p>
               In Ethiopia, the mesob is where the best is brought to the table for everyone.
               Below is a curated collection of systems I have designed and built across AI
@@ -454,7 +525,7 @@
 
         <footer>
           <span><span class="geez">ጌዳሞ ተሰማ</span> · © <span id="year"></span> Gedamo Tesema</span>
-          <span>Addis Ababa, Ethiopia · Hosted on GitHub Pages</span>
+          <span class="footer-status"><span class="status-pulse" aria-hidden="true"></span>Available for AI/ML &amp; Full-Stack Roles · Addis Ababa</span>
         </footer>
       </div>
     </section>
@@ -516,6 +587,15 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <!-- Scroll-to-Top Brass Progress Ring (Desktop only) -->
+  <button id="toTopBtn" class="to-top-btn" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+      <circle class="ring-track" cx="24" cy="24" r="21" />
+      <circle class="ring-fill" id="toTopRing" cx="24" cy="24" r="21" />
+    </svg>
+    <span class="to-top-arrow" aria-hidden="true">↑</span>
+  </button>
+
   <!-- Mobile Bottom Chapter Dock (hidden on desktop) -->
   <nav class="mobile-dock" aria-label="Mobile chapters">
     <a href="#ai" class="dock-item" data-section="ai">
@@ -540,6 +620,6 @@
     </a>
   </nav>
 
-  <script src="script.js?v=20261227-bento1"></script>
+  <script src="script.js?v=20261227-scroll1"></script>
 </body>
 </html>
