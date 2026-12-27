@@ -3,1195 +3,414 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Gedamo Tesema | Portfolio</title>
+  <title>Gedamo Tesema | Software Developer &amp; AI Engineer</title>
   <meta
     name="description"
-    content="Portfolio of Gedamo Tesema: full-stack web apps, Expo mobile apps, operations tooling, payments, and ESP32 IoT/robotics."
+    content="Portfolio of Gedamo Tesema: Software Developer at Jamii.one Ethiopia, AI & Machine Learning Engineer, and 4th Year Software Engineering at Wachemo University."
   />
-  <style>
-    :root {
-      --bg: #050507;
-      --surface: rgba(22, 22, 26, 0.72);
-      --surface-solid: #141418;
-      --surface-hi: rgba(34, 34, 40, 0.86);
-      --fg: #f5f5f7;
-      --fg-dim: rgba(235, 235, 245, 0.64);
-      --fg-mute: rgba(235, 235, 245, 0.4);
-      --hairline: rgba(255, 255, 255, 0.095);
-      --hairline-hi: rgba(255, 255, 255, 0.18);
-      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --accent: #2997ff;
-      --green: #30d158;
-      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
-      --mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", Consolas, monospace;
-      color-scheme: dark;
-    }
-
-    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
-    [hidden] { display: none !important; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font: 15px/1.55 var(--font);
-    }
-
-    a { color: inherit; }
-    button, input, select, textarea { font: inherit; color: inherit; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    h1, h2, h3 { line-height: 1.06; margin: 0; letter-spacing: -0.032em; text-wrap: balance; }
-
-    .gutter {
-      padding-left: max(20px, env(safe-area-inset-left, 0px));
-      padding-right: max(20px, env(safe-area-inset-right, 0px));
-    }
-
-    /* Apple floating frosted nav bar */
-    header {
-      position: fixed;
-      top: max(12px, env(safe-area-inset-top, 0px));
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1140px, calc(100vw - 24px));
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      padding: 9px 12px 9px 18px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--hairline-hi);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5), var(--specular);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-right: auto;
-      font-weight: 600;
-      font-size: 14.5px;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      background: var(--fg);
-      color: var(--bg);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    header small {
-      color: var(--fg-mute);
-      font-size: 11.5px;
-      line-height: 1.3;
-    }
-
-    header small b {
-      display: block;
-      color: var(--fg);
-      font-weight: 500;
-    }
-
-    nav {
-      display: flex;
-      gap: 4px;
-    }
-
-    .pill-btn, nav button {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--hairline);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.18s var(--ease);
-    }
-
-    .pill-btn:hover, nav button:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: var(--hairline-hi);
-    }
-
-    .pill-btn.solid {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
-      font-weight: 600;
-    }
-
-    .pill-btn.solid:hover {
-      opacity: 0.9;
-      background: var(--fg);
-    }
-
-    /* Sticky 3D Flight Stage */
-    .flight {
-      position: relative;
-    }
-
-    .stage {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      height: 100svh;
-      overflow: hidden;
-      perspective: 950px;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-      background-size: 30px 30px;
-    }
-
-    /* Full-stage canvas renders the portrait breaking apart into flying pieces */
-    #dissolveCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .world {
-      position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    /* Hero content */
-    .hero {
-      position: absolute;
-      inset: 0;
-      max-width: 1140px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-      align-items: center;
-      gap: 44px;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .hero-copy {
-      pointer-events: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-    }
-
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      font-size: 12px;
-      color: var(--fg-dim);
-      backdrop-filter: blur(20px);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.18);
-    }
-
-    .hero h1 {
-      font-size: clamp(40px, 6.2vw, 76px);
-      font-weight: 700;
-      max-width: 11ch;
-    }
-
-    .hero h1 span {
-      color: var(--fg-dim);
-    }
-
-    .hero p {
-      margin: 0;
-      max-width: 44ch;
-      color: var(--fg-dim);
-      font-size: clamp(15px, 1.5vw, 17px);
-    }
-
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .scroll-hint {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--fg-mute);
-    }
-
-    /* Invisible slot used to measure portrait viewport rect cleanly */
-    .portrait-anchor {
-      width: min(350px, 34vw);
-      aspect-ratio: 1 / 1;
-      justify-self: center;
-      border-radius: 26px;
-      border: 1px solid var(--hairline-hi);
-      background: rgba(255, 255, 255, 0.02);
-      position: relative;
-      pointer-events: auto;
-      cursor: crosshair;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
-      transition: opacity 0.35s var(--ease), border-color 0.35s var(--ease);
-    }
-
-    .portrait-anchor.is-broken {
-      border-style: dashed;
-      border-color: rgba(255, 255, 255, 0.14);
-      box-shadow: none;
-    }
-
-    .portrait-label {
-      position: absolute;
-      bottom: -28px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--fg-mute);
-      white-space: nowrap;
-    }
-
-    /* Apple-crafted 3D floating project card */
-    .card {
-      position: absolute;
-      left: 50%;
-      top: 54%;
-      width: min(380px, 76vw);
-      padding: 0;
-      border-radius: 22px;
-      border: 1px solid var(--hairline-hi);
-      background: var(--surface);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.58), var(--specular);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
-      text-align: left;
-      cursor: pointer;
-      overflow: hidden;
-      pointer-events: auto;
-      will-change: transform, opacity;
-      transition: border-color 0.2s var(--ease);
-    }
-
-    .card:hover {
-      border-color: rgba(255, 255, 255, 0.42);
-    }
-
-    .card-visual {
-      height: 185px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.055), transparent 68%),
-        #0c0c10;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .card-num {
-      position: absolute;
-      top: 12px;
-      left: 14px;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--fg-mute);
-    }
-
-    .card-tag {
-      position: absolute;
-      top: 11px;
-      right: 12px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--fg-dim);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--hairline);
-    }
-
-    .card-icon-wrap {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--hairline-hi);
-      box-shadow: var(--specular), 0 12px 30px rgba(0, 0, 0, 0.4);
-      color: var(--fg);
-    }
-
-    .card-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .card-body b {
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .card-body i {
-      font-style: normal;
-      color: var(--fg-mute);
-      font-size: 12.5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Progress indicator bar at bottom of stage */
-    .flight-progress {
-      position: absolute;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(240px, 60vw);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 10;
-      pointer-events: none;
-    }
-
-    .progress-track {
-      flex: 1;
-      height: 3px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--fg);
-      border-radius: 99px;
-    }
-
-    .progress-label {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--fg-mute);
-      min-width: 38px;
-      text-align: right;
-    }
-
-    /* Closing section */
-    .end {
-      position: relative;
-      z-index: 6;
-      background: var(--bg);
-      padding-block: 100px 58px;
-      border-top: 1px solid var(--hairline);
-    }
-
-    .end-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-
-    .end h2 {
-      font-size: clamp(32px, 5.4vw, 60px);
-      max-width: 14ch;
-      margin-bottom: 24px;
-    }
-
-    .end p {
-      color: var(--fg-mute);
-      margin: 44px 0 0;
-      font-size: 13px;
-    }
-
-    /* Frosted Apple native dialogs */
-    dialog {
-      background: rgba(24, 24, 29, 0.92);
-      color: var(--fg);
-      border: 1px solid var(--hairline-hi);
-      border-radius: 26px;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7), var(--specular);
-      backdrop-filter: blur(32px) saturate(180%);
-      -webkit-backdrop-filter: blur(32px) saturate(180%);
-      width: min(680px, calc(100vw - 28px));
-      max-height: 86vh;
-      padding: 28px;
-    }
-
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(10px);
-    }
-
-    dialog h2 {
-      font-size: clamp(24px, 4vw, 34px);
-      margin-bottom: 10px;
-    }
-
-    .close {
-      float: right;
-      margin-left: 12px;
-    }
-
-    .modal-hero-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 17px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--hairline-hi);
-      margin-bottom: 16px;
-    }
-
-    .list {
-      list-style: none;
-      margin: 12px 0 0;
-      padding: 0;
-    }
-
-    .list button {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: none;
-      border: 0;
-      border-top: 1px solid var(--hairline);
-      padding: 14px 4px;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.15s var(--ease);
-    }
-
-    .list button:hover {
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .list-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .list-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--hairline);
-      flex-shrink: 0;
-    }
-
-    .list span, .meta {
-      color: var(--fg-mute);
-      font-size: 13px;
-    }
-
-    form {
-      display: grid;
-      gap: 13px;
-      margin-top: 14px;
-    }
-
-    label {
-      display: grid;
-      gap: 5px;
-      font-size: 12.5px;
-      color: var(--fg-dim);
-      font-weight: 500;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--fg);
-      border: 1px solid var(--hairline);
-      border-radius: 13px;
-      padding: 10px 13px;
-    }
-
-    .pre {
-      white-space: pre-line;
-      overflow-wrap: anywhere;
-      color: var(--fg-dim);
-    }
-
-    /* Reduced motion fallback */
-    .still .stage {
-      position: static;
-      height: auto;
-      perspective: none;
-      overflow: visible;
-    }
-    .still #dissolveCanvas, .still .flight-progress { display: none; }
-    .still .hero {
-      position: static;
-      padding-block: 120px 44px;
-    }
-    .still .portrait-anchor {
-      background: url("assets/portrait.jpg") center/cover no-repeat;
-    }
-    .still .world {
-      position: static;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-      gap: 16px;
-      padding-block: 0 56px;
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-    .still .card {
-      position: static;
-      width: auto;
-    }
-
-    @media (max-width: 820px) {
-      header small { display: none; }
-      .hero {
-        grid-template-columns: 1fr;
-        align-content: center;
-        gap: 24px;
-        padding-top: 72px;
-      }
-      .portrait-anchor {
-        width: 180px;
-        order: -1;
-        justify-self: start;
-      }
-      .portrait-label { display: none; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Ethiopic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <span class="brand-dot">GT</span>
-      <span data-s="name"></span>
-    </div>
-    <small>Currently<b data-s="currently"></b></small>
-    <small>Based in<b><span data-s="location"></span>, <span id="clock"></span></b></small>
-    <nav aria-label="Main">
-      <button type="button" data-open="work">Work</button>
-      <button type="button" data-open="about">About</button>
-      <button type="button" data-open="contact">Contact</button>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-rail" aria-hidden="true"><div class="scroll-bar" id="scrollBar"></div></div>
+
+  <!-- Floating Nav -->
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
+      <a href="#top" class="brand">
+        <span class="brand-geez">ገዳሞ</span>
+        <span class="brand-latin">Gedamo Tesema</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#ai">AI &amp; ML</a>
+        <a href="#craft">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-right">
+        <span class="clock-pill" id="clock">ADD --:--</span>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch theme" title="Dark / Parchment mode">
+          <span id="themeIcon">☀</span>
+        </button>
+      </div>
     </nav>
-  </header>
+  </div>
 
-  <main>
-    <section class="flight" id="flight">
-      <div class="stage" id="stage">
-        <canvas id="dissolveCanvas" aria-hidden="true"></canvas>
-
-        <div class="hero gutter" id="hero">
-          <div class="hero-copy">
-            <div class="status-chip">
-              <span class="status-dot"></span>
-              <span>Open to internships &amp; collaborations</span>
-            </div>
-            <h1>
-              I build tools that
-              <span>do real work.</span>
-            </h1>
-            <p data-s="intro"></p>
-            <div class="row">
-              <button type="button" class="pill-btn solid" id="flyBtn">Dissolve &amp; fly</button>
-              <button type="button" class="pill-btn" data-open="work">See all projects</button>
-            </div>
+  <main id="top">
+    <!-- 00: OPENING HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="hero-kicker">
+            <span class="live-dot"></span>
+            <span>Software Developer at Jamii.one Ethiopia · Addis Ababa</span>
           </div>
 
-          <div class="portrait-anchor" id="portraitAnchor" aria-label="Interactive portrait of Gedamo Tesema">
-            <div class="portrait-label" id="portraitLabel">Scroll to dissolve portrait into projects</div>
+          <h1>
+            Engineering software that sees,
+            <em>learns</em>, and ships.
+          </h1>
+
+          <p class="hero-lead">
+            I'm <strong>Gedamo Tesema</strong>, an <strong>AI &amp; Machine Learning Engineer</strong>
+            and full-stack developer building practical systems across computer vision,
+            TypeScript web &amp; mobile platforms, payments, and ESP32 robotics.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-gold">Explore Selected Work ↓</a>
+            <a href="#contact" class="btn">Get in Touch</a>
+            <a href="https://github.com/gedamotesema" target="_blank" rel="noreferrer" class="btn btn-ghost">GitHub ↗</a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <div class="meta-item">
+              <small>Work</small>
+              <strong>Jamii.one Ethiopia</strong>
+            </div>
+            <div class="meta-item">
+              <small>Focus</small>
+              <strong>AI / ML &amp; Full-Stack</strong>
+            </div>
+            <div class="meta-item">
+              <small>Education</small>
+              <strong>Wachemo Univ. · 4th Yr</strong>
+            </div>
           </div>
         </div>
 
-        <div class="world" id="world"></div>
-
-        <div class="flight-progress" aria-hidden="true">
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
+        <div class="portrait-frame-wrap reveal">
+          <div class="portrait-plate" id="portraitPlate">
+            <img src="assets/portrait.jpg" alt="Portrait of Gedamo Tesema" />
+            <div class="portrait-stamp">
+              <span class="geez">አዲስ አበባ</span>
+              <small>9.03° N · 38.74° E</small>
+            </div>
           </div>
-          <span class="progress-label" id="progressLabel">0%</span>
+          <div class="portrait-caption">Portrait · Addis Ababa, Ethiopia</div>
         </div>
       </div>
     </section>
 
-    <section class="end gutter">
-      <div class="end-inner">
-        <h2>Have something that needs building?</h2>
-        <div class="row">
-          <button type="button" class="pill-btn solid" data-open="contact">Start a project</button>
-          <button type="button" class="pill-btn" data-open="about">About me</button>
-          <a class="pill-btn" href="https://github.com/gedamotesema" target="_blank" rel="noopener">GitHub ↗</a>
+    <!-- Editorial Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="gz">ዋልያ</span><span>AI &amp; Machine Learning</span><span class="dot">◆</span>
+        <span>Computer Vision</span><span class="dot">◆</span>
+        <span class="gz">ጀበና</span><span>Full-Stack TypeScript</span><span class="dot">◆</span>
+        <span>FastAPI &amp; OpenCV</span><span class="dot">◆</span>
+        <span class="gz">መሶብ</span><span>React &amp; Expo Mobile</span><span class="dot">◆</span>
+        <span>ESP32 Robotics &amp; IoT</span><span class="dot">◆</span>
+        <span>Chapa Payments</span><span class="dot">◆</span>
+        <span class="gz">ዋልያ</span><span>AI &amp; Machine Learning</span><span class="dot">◆</span>
+        <span>Computer Vision</span><span class="dot">◆</span>
+        <span class="gz">ጀበና</span><span>Full-Stack TypeScript</span><span class="dot">◆</span>
+        <span>FastAPI &amp; OpenCV</span><span class="dot">◆</span>
+        <span class="gz">መሶብ</span><span>React &amp; Expo Mobile</span><span class="dot">◆</span>
+        <span>ESP32 Robotics &amp; IoT</span><span class="dot">◆</span>
+        <span>Chapa Payments</span><span class="dot">◆</span>
+      </div>
+    </div>
+
+    <!-- 01: CHAPTER I - WALIA IBEX (AI & MACHINE LEARNING) -->
+    <section id="ai" class="chapter-ibex">
+      <div class="ibex-bg" id="ibexBg" aria-hidden="true"></div>
+      <div class="ibex-scrim" aria-hidden="true"></div>
+
+      <div class="wrap ibex-content">
+        <div class="ibex-copy reveal">
+          <div class="eyebrow">
+            <span>01 / High Ground</span>
+            <span class="geez-mark">ዋልያ</span>
+          </div>
+          <h2>Built to see <em>further</em> from higher ground.</h2>
+          <p>
+            Endemic to Ethiopia's Simien Mountains, the Walia Ibex thrives where terrain
+            gets steep and visibility matters. That is how I approach AI engineering and
+            machine learning: real-world constraints, offline reliability, clean data, and
+            models that actually earn their place in production.
+          </p>
+          <div class="photo-credit">Chapter I · Walia Ibex · AI Engineering &amp; Computer Vision</div>
         </div>
-        <p>© <span id="year"></span> <span data-s="name"></span> · <span data-s="location"></span></p>
+
+        <div class="ai-ledger reveal">
+          <div class="ai-row">
+            <span class="ai-num">01</span>
+            <div>
+              <h3>Computer Vision &amp; Object Detection</h3>
+              <p>YOLO detection &amp; road segmentation pipelines, dataset validation, model evaluation, and mIoU/recall deployment readiness gates.</p>
+            </div>
+          </div>
+          <div class="ai-row">
+            <span class="ai-num">02</span>
+            <div>
+              <h3>Offline Biometrics &amp; Edge Inference</h3>
+              <p>Local OpenCV YuNet + SFace face detection and embedding matching running completely offline with zero cloud APIs or recurring cost.</p>
+            </div>
+          </div>
+          <div class="ai-row">
+            <span class="ai-num">03</span>
+            <div>
+              <h3>Temporal Behavior &amp; Scene Reasoning</h3>
+              <p>Multi-frame tracking, dwell-time alerts, crossing-speed analysis, camera-motion suppression, and real-time rule engines.</p>
+            </div>
+          </div>
+          <div class="ai-row">
+            <span class="ai-num">04</span>
+            <div>
+              <h3>End-to-End ML Tooling</h3>
+              <p>FastAPI inference servers, live MJPEG overlays, automated SQLite incident logging, annotation studios, and Colab/local training flows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tilet-band" aria-hidden="true"></div>
+
+    <!-- 02: CHAPTER II - JEBENA & COFFEE (WORK, EDUCATION & CRAFT) -->
+    <section id="craft" class="chapter-coffee">
+      <div class="wrap">
+        <div class="coffee-grid">
+          <div class="coffee-frame reveal">
+            <img src="assets/coffee.jpg" id="coffeeImg" alt="Ethiopian coffee ceremony with steaming jebena, cini cups, and rock-hewn church behind" />
+            <div class="coffee-frame-tag">
+              <span class="geez">ቡና ጠጡ</span>
+              <small>Patience · Ritual · Craft</small>
+            </div>
+          </div>
+
+          <div class="coffee-copy reveal">
+            <div class="eyebrow">
+              <span>02 / Craft &amp; Discipline</span>
+              <span class="geez-mark">ጀበና</span>
+            </div>
+            <h2>Code shaped by <em>ritual</em> and real work.</h2>
+            <p>
+              An Ethiopian coffee ceremony cannot be rushed. Roasting, pouring, and sharing
+              demand care at every step. I bring that same patience to software engineering:
+              understanding field operations, validating architecture, and building tools
+              people depend on every day.
+            </p>
+
+            <div class="dossier">
+              <div class="dossier-card">
+                <div class="dossier-top">
+                  <h3>Jamii.one Ethiopia</h3>
+                  <span class="role-pill">Current · Work</span>
+                </div>
+                <p class="dossier-sub">Software Developer · Operations &amp; Internal Tooling</p>
+                <p>Building Node.js, TypeScript, GraphQL, and React tools supporting field program coordination, data exports, reporting, and activity dashboards.</p>
+              </div>
+
+              <div class="dossier-card">
+                <div class="dossier-top">
+                  <h3>Wachemo University</h3>
+                  <span class="role-pill moss">4th Year · B.Sc.</span>
+                </div>
+                <p class="dossier-sub">Software Engineering</p>
+                <p>Applying software architecture, cloud computing, OOP testing, AI/ML research, and embedded IoT hardware directly to campus projects.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Craft / Stack Switcher -->
+        <div class="craft-tabs-wrap reveal">
+          <div class="eyebrow">
+            <span>Technical Toolbox</span>
+            <span class="geez-mark">ችሎታ</span>
+          </div>
+          <div class="craft-tabs" role="tablist" aria-label="Technical stack categories">
+            <button class="tab-btn active" data-tab="ai" type="button">AI &amp; Machine Learning</button>
+            <button class="tab-btn" data-tab="fullstack" type="button">Web &amp; Mobile</button>
+            <button class="tab-btn" data-tab="backend" type="button">Backend &amp; DevOps</button>
+            <button class="tab-btn" data-tab="iot" type="button">Embedded &amp; IoT</button>
+          </div>
+          <div id="skillPanel" class="skill-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tilet-band thin" aria-hidden="true"></div>
+
+    <!-- 03: CHAPTER III - MESOB (SHARED TABLE / SELECTED PROJECTS) -->
+    <section id="projects" class="chapter-mesob">
+      <div class="wrap">
+        <div class="mesob-intro reveal">
+          <div class="mesob-plate">
+            <img src="assets/mesob.jpg" alt="Traditional woven Ethiopian mesob basket" />
+          </div>
+
+          <div class="mesob-copy">
+            <div class="eyebrow">
+              <span>03 / The Shared Table</span>
+              <span class="geez-mark">መሶብ</span>
+            </div>
+            <h2>Work laid out to be <em>shared</em>.</h2>
+            <p>
+              In Ethiopia, the mesob is where the best is brought to the table for everyone.
+              Below is a curated collection of systems I have designed and built across AI
+              robotics, full-stack web platforms, payment flows, and IoT. Click any card
+              for architecture notes and links.
+            </p>
+            <div class="filter-row" role="tablist" aria-label="Filter projects">
+              <button class="filter-pill active" data-filter="all" type="button">All (9)</button>
+              <button class="filter-pill" data-filter="ai" type="button">AI &amp; ML</button>
+              <button class="filter-pill" data-filter="fullstack" type="button">Full-Stack</button>
+              <button class="filter-pill" data-filter="iot" type="button">IoT &amp; Robotics</button>
+              <button class="filter-pill" data-filter="academic" type="button">Academic</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid reveal"></div>
+      </div>
+    </section>
+
+    <div class="tilet-band" aria-hidden="true"></div>
+
+    <!-- 04: INTERESTS & CONTACT -->
+    <section id="contact" class="chapter-contact">
+      <div class="wrap">
+        <div class="eyebrow reveal">
+          <span>04 / Beyond the Code</span>
+          <span class="geez-mark">ፍላጎት</span>
+        </div>
+        <h2 class="reveal" style="margin: 12px 0 28px">What keeps me building.</h2>
+
+        <div class="interests-row reveal">
+          <div class="interest-card">
+            <small>01</small>
+            <h3>Applied AI &amp; Vision</h3>
+            <p>Offline-first models, edge computer vision, and practical ML systems that work without constant internet.</p>
+          </div>
+          <div class="interest-card">
+            <small>02</small>
+            <h3>Ethiopian FinTech &amp; Tech</h3>
+            <p>Digitizing trusted local systems like Edir mutual aid, creator marketplaces, and Chapa payments.</p>
+          </div>
+          <div class="interest-card">
+            <small>03</small>
+            <h3>Hardware Meets Web</h3>
+            <p>Connecting ESP32 microcontrollers and sensors directly to clean, responsive web and mobile interfaces.</p>
+          </div>
+          <div class="interest-card">
+            <small>04</small>
+            <h3>Clean Interfaces</h3>
+            <p>Craft-focused UI systems where dark glass, typography, and motion feel calm and intentional.</p>
+          </div>
+        </div>
+
+        <div class="contact-panel reveal">
+          <div>
+            <div class="eyebrow">
+              <span>Get in Touch</span>
+              <span class="geez-mark">እናመሰግናለን</span>
+            </div>
+            <h2>Have something worth <em>building</em>?</h2>
+            <p>
+              I am open to AI/ML roles, full-stack engineering collaborations, internships,
+              and ambitious hackathon teams. Write anytime from anywhere.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-gold" id="openBriefBtn" type="button">Send a Message</button>
+              <button class="btn" id="copyEmailBtn" type="button">Copy Email</button>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <a class="contact-line" href="mailto:tesemagedamo@gmail.com">
+              <div><small>Main Email</small><strong>tesemagedamo@gmail.com</strong></div>
+              <span>↗</span>
+            </a>
+            <a class="contact-line" href="mailto:gedaforschoolstuff@gmail.com">
+              <div><small>University Email</small><strong>gedaforschoolstuff@gmail.com</strong></div>
+              <span>↗</span>
+            </a>
+            <a class="contact-line" href="https://www.linkedin.com/in/gedamo-tesema-8087b9362/" target="_blank" rel="noreferrer">
+              <div><small>LinkedIn</small><strong>gedamo-tesema-8087b9362</strong></div>
+              <span>↗</span>
+            </a>
+            <a class="contact-line" href="https://github.com/gedamotesema" target="_blank" rel="noreferrer">
+              <div><small>GitHub</small><strong>github.com/gedamotesema</strong></div>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <footer>
+          <span><span class="geez">ገዳሞ ተሰማ</span> · © <span id="year"></span> Gedamo Tesema</span>
+          <span>Addis Ababa, Ethiopia · Hosted on GitHub Pages</span>
+        </footer>
       </div>
     </section>
   </main>
 
-  <dialog id="work">
-    <button type="button" class="pill-btn close">Close</button>
-    <h2>Selected work</h2>
-    <p class="meta" style="margin:0">9 projects across full-stack web, mobile, payments, and IoT/robotics.</p>
-    <ul class="list" id="list"></ul>
-  </dialog>
-
-  <dialog id="project">
-    <button type="button" class="pill-btn close">Close</button>
-    <div class="modal-hero-icon" id="pIcon"></div>
-    <h2 id="pName"></h2>
-    <p class="meta" id="pStack" style="margin:0 0 12px"></p>
-    <p id="pText" class="pre"></p>
-    <div class="row" style="margin-top:20px">
-      <a class="pill-btn solid" id="pDemo" target="_blank" rel="noopener">Live demo ↗</a>
-      <a class="pill-btn" id="pLink" target="_blank" rel="noopener">View on GitHub ↗</a>
+  <!-- Project Detail Dialog -->
+  <dialog id="projectDialog">
+    <div class="dlg-top">
+      <div class="proj-icon" id="dlgIcon"></div>
+      <button type="button" class="dlg-close" id="dlgClose" aria-label="Close">✕</button>
+    </div>
+    <span class="proj-badge" id="dlgBadge"></span>
+    <h2 class="dlg-title" id="dlgTitle"></h2>
+    <p style="color:var(--ink-dim); margin:0" id="dlgDesc"></p>
+    <ul class="dlg-highlights" id="dlgHighlights"></ul>
+    <div class="tag-row" id="dlgTags"></div>
+    <div class="hero-actions" style="margin-top:22px">
+      <a class="btn btn-gold" id="dlgDemo" target="_blank" rel="noreferrer">Live Demo ↗</a>
+      <a class="btn" id="dlgRepo" target="_blank" rel="noreferrer">View on GitHub ↗</a>
     </div>
   </dialog>
 
-  <dialog id="about">
-    <button type="button" class="pill-btn close">Close</button>
-    <h2 data-s="aboutTitle"></h2>
-    <p data-s="about" class="pre"></p>
-    <div class="row" id="links" style="margin-top:18px"></div>
-  </dialog>
-
-  <dialog id="contact">
-    <button type="button" class="pill-btn close">Close</button>
-    <h2>Tell me what you're building.</h2>
-    <form id="brief">
-      <label>Name<input id="fName" required /></label>
-      <label>Your email<input id="fMail" type="email" required /></label>
-      <label>What do you need?
-        <select id="fType">
-          <option>Website</option>
-          <option>Dashboard or internal tool</option>
-          <option>API or backend</option>
-          <option>IoT prototype</option>
-          <option>Something else</option>
+  <!-- Contact Composer Dialog -->
+  <dialog id="contactDialog">
+    <div class="dlg-top">
+      <div>
+        <div class="eyebrow"><span>Start a Conversation</span></div>
+        <h2 class="dlg-title" style="margin-top:6px">Tell me what you're building.</h2>
+      </div>
+      <button type="button" class="dlg-close" id="contactClose" aria-label="Close">✕</button>
+    </div>
+    <form id="briefForm" style="display:grid; gap:13px">
+      <label style="display:grid; gap:5px; font-size:12.5px; color:var(--ink-dim)">
+        Your Name
+        <input id="fName" required style="padding:11px 13px; border-radius:12px; border:1px solid var(--line-hi); background:var(--bg)" />
+      </label>
+      <label style="display:grid; gap:5px; font-size:12.5px; color:var(--ink-dim)">
+        Your Email
+        <input id="fEmail" type="email" required style="padding:11px 13px; border-radius:12px; border:1px solid var(--line-hi); background:var(--bg)" />
+      </label>
+      <label style="display:grid; gap:5px; font-size:12.5px; color:var(--ink-dim)">
+        Topic
+        <select id="fTopic" style="padding:11px 13px; border-radius:12px; border:1px solid var(--line-hi); background:var(--bg)">
+          <option>AI / ML Project</option>
+          <option>Full-Stack Web or Mobile App</option>
+          <option>IoT / Robotics Prototype</option>
+          <option>Collaboration or Role</option>
         </select>
       </label>
-      <label>About the project<textarea id="fAbout" rows="4" required></textarea></label>
-      <div class="row">
-        <button class="pill-btn solid" type="submit">Open email draft</button>
-        <button class="pill-btn" type="button" id="copyEmail">Copy email</button>
-        <span class="meta" id="status" role="status"></span>
+      <label style="display:grid; gap:5px; font-size:12.5px; color:var(--ink-dim)">
+        Message
+        <textarea id="fMsg" rows="4" required style="padding:11px 13px; border-radius:12px; border:1px solid var(--line-hi); background:var(--bg)"></textarea>
+      </label>
+      <div class="hero-actions">
+        <button class="btn btn-gold" type="submit">Open Email Draft</button>
       </div>
-      <p class="meta" style="margin:4px 0 0">
-        Main: <a href="mailto:tesemagedamo@gmail.com">tesemagedamo@gmail.com</a> · Academic: <a href="mailto:gedaforschoolstuff@gmail.com">gedaforschoolstuff@gmail.com</a>
-      </p>
     </form>
   </dialog>
 
-  <script type="module">
-    const SETTINGS = {
-      name: "Gedamo Tesema",
-      currently: "Jamii.one Ethiopia",
-      location: "Addis Ababa",
-      intro: "Developer working with TypeScript, Node.js, React, Expo, FastAPI, and ESP32. Scroll to dissolve my portrait and fly through each project.",
-      aboutTitle: "Code that meets the field.",
-      about:
-        "I'm Gedamo Tesema, a Software Engineering student in Addis Ababa, Ethiopia. I work at Jamii.one Ethiopia on operations, field program coordination, and internal tooling.\n\nI build end-to-end systems with TypeScript, Node.js, React, Expo, FastAPI, MongoDB, SQLite, Docker, and ESP32 hardware.",
-      email: "tesemagedamo@gmail.com",
-      github: "https://github.com/gedamotesema",
-      linkedin: "https://www.linkedin.com/in/gedamo-tesema-8087b9362/",
-    };
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-    // Crisp monochrome Lucide-style SVG icons matched to each exact project domain
-    const ICONS = {
-      megaphone: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`,
-      community: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-      robot: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="10" x="4" y="8" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M2 13h2M20 13h2M7 18v2M17 18v2"/></svg>`,
-      weather: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.95 12.65a4 4 0 0 0-5.93-4.13"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>`,
-      payment: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>`,
-      analytics: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>`,
-      shield: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
-      building: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>`,
-      layers: `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
-    };
-
-    const PROJECTS = [
-      {
-        name: "Yastewawku",
-        tag: "Monorepo",
-        icon: "megaphone",
-        stack: "TypeScript, Node.js, React, Playwright, Vercel",
-        text: "Ethiopian micro-creator marketing platform built as a monorepo with a backend API, brand dashboard, creator miniapp, creator portal, and Playwright E2E tests.",
-        link: "https://github.com/gedamotesema/Yastewawku",
-        demo: "https://yastewawku-brand.vercel.app",
-      },
-      {
-        name: "Digital-Edir",
-        tag: "Full-stack",
-        icon: "community",
-        stack: "TypeScript, Express, MongoDB, React, Vite, Docker",
-        text: "Production-ready management platform for Ethiopian Edir mutual-aid associations covering member CRUD, contributions, funeral case disbursements, attendance, financial reports, API docs, and Docker Compose.",
-        link: "https://github.com/gedamotesema/Digital-Edir",
-        demo: "",
-      },
-      {
-        name: "Campus Patrol Robot",
-        tag: "Robotics & ML",
-        icon: "robot",
-        stack: "Python, FastAPI, SQLite, OpenCV, Three.js, Expo, ESP32",
-        text: "Offline-first patrol robot combining dual ESP32 boards, live camera streaming, 4 road detections, offline face watch matching, automated audio warnings, a Three.js 3D twin with ultrasonic radar, and an Expo Android app. (Private repository)",
-        link: "https://github.com/gedamotesema/campus-patrol-robot",
-        demo: "",
-      },
-      {
-        name: "Wachemo Weather Station",
-        tag: "IoT",
-        icon: "weather",
-        stack: "ESP32, DHT11, BMP280, Node.js, React, Expo",
-        text: "IoT weather monitoring station for Wachemo University that reads temperature, humidity, and pressure on ESP32 and delivers it to a Node.js backend, React web dashboard, and Expo mobile app.",
-        link: "https://github.com/gedamotesema/Wachemo-weather-station",
-        demo: "",
-      },
-      {
-        name: "Edir Chapa Integration",
-        tag: "Payments",
-        icon: "payment",
-        stack: "JavaScript, Node.js, Express, Chapa API",
-        text: "Digital monthly contribution collection system for Edir groups integrated with the Chapa payment gateway, complete with environment template and Render deployment config.",
-        link: "https://github.com/gedamotesema/Edir-chapa_intg",
-        demo: "",
-      },
-      {
-        name: "Data export & reporting",
-        tag: "Internal tool",
-        icon: "analytics",
-        stack: "Node.js, GraphQL",
-        text: "Operations tooling at Jamii.one Ethiopia that pulls data from a GraphQL API for exports, reporting, and activity dashboards.",
-        link: "",
-        demo: "",
-      },
-      {
-        name: "TRUTH",
-        tag: "Web app",
-        icon: "shield",
-        stack: "Next.js, TypeScript, React",
-        text: "Modern web application structured with Next.js App Router, TypeScript, ESLint, and deployment guide.",
-        link: "https://github.com/gedamotesema/TRUTH",
-        demo: "",
-      },
-      {
-        name: "Property Broker System",
-        tag: "Full-stack",
-        icon: "building",
-        stack: "PHP, SQL, JavaScript, HTML, CSS",
-        text: "Web platform for property listings, broker and user dashboards, messaging, profile settings, and password reset workflows.",
-        link: "https://github.com/gedamotesema/ONLINE-HOUSE-AND-PROPERTY-BROKER-SYSTEM-",
-        demo: "",
-      },
-      {
-        name: "Property Domain (Java)",
-        tag: "OOP / Tests",
-        icon: "layers",
-        stack: "Java, OOP, Unit Testing",
-        text: "Object-oriented property management system with brokers, landlords, tenants, invoices, receipts, notifications, and unit tests.",
-        link: "https://github.com/gedamotesema/Software-tools-and-practices-project",
-        demo: "",
-      },
-    ];
-
-    const $ = (id) => document.getElementById(id);
-    const el = (tag, cls) => {
-      const e = document.createElement(tag);
-      if (cls) e.className = cls;
-      return e;
-    };
-
-    function openDialog(d) {
-      document.querySelectorAll("dialog[open]").forEach((o) => o.close());
-      d.showModal();
-    }
-
-    function show(p) {
-      $("pIcon").innerHTML = ICONS[p.icon] || ICONS.layers;
-      $("pName").textContent = p.name;
-      $("pStack").textContent = p.stack;
-      $("pText").textContent = p.text;
-      $("pDemo").hidden = !p.demo;
-      if (p.demo) $("pDemo").href = p.demo;
-      $("pLink").hidden = !p.link;
-      if (p.link) $("pLink").href = p.link;
-      openDialog($("project"));
-    }
-
-    document.querySelectorAll("[data-s]").forEach((e) => {
-      e.textContent = SETTINGS[e.dataset.s] || "";
-    });
-    $("year").textContent = String(new Date().getFullYear());
-
-    for (const [label, href] of [
-      ["GitHub", SETTINGS.github],
-      ["LinkedIn", SETTINGS.linkedin],
-      ["Email", `mailto:${SETTINGS.email}`],
-    ]) {
-      const a = el("a", "pill-btn");
-      a.textContent = label;
-      a.href = href;
-      if (href.startsWith("http")) {
-        a.target = "_blank";
-        a.rel = "noopener";
-      }
-      $("links").append(a);
-    }
-
-    const cards = PROJECTS.map((p, idx) => {
-      const b = el("button", "card");
-      b.type = "button";
-      b.innerHTML = `
-        <div class="card-visual">
-          <span class="card-num">0${idx + 1}</span>
-          <span class="card-tag">${p.tag}</span>
-          <div class="card-icon-wrap">${ICONS[p.icon] || ICONS.layers}</div>
-        </div>
-        <div class="card-body">
-          <b>${p.name}</b>
-          <i>${p.stack}</i>
-        </div>
-      `;
-      b.onclick = () => show(p);
-      $("world").append(b);
-
-      const li = el("li");
-      const r = el("button");
-      r.type = "button";
-      r.innerHTML = `
-        <div class="list-left">
-          <span class="list-icon">${ICONS[p.icon].replace(/width="32" height="32"/g, 'width="18" height="18"')}</span>
-          <b>${p.name}</b>
-        </div>
-        <span>${p.tag}</span>
-      `;
-      r.onclick = () => show(p);
-      li.append(r);
-      $("list").append(li);
-      return b;
-    });
-
-    // Dialog wiring
-    document.querySelectorAll("[data-open]").forEach((b) => {
-      b.onclick = () => openDialog($(b.dataset.open));
-    });
-    document.querySelectorAll("dialog").forEach((d) => {
-      d.querySelector(".close").onclick = () => d.close();
-      d.addEventListener("click", (e) => {
-        if (e.target === d) d.close();
-      });
-    });
-
-    // Live Addis Ababa clock
-    const tick = () => {
-      $("clock").textContent = new Date().toLocaleTimeString("en-GB", {
-        timeZone: "Africa/Addis_Ababa",
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-    };
-    tick();
-    setInterval(tick, 30000);
-
-    // Contact actions
-    $("copyEmail").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(SETTINGS.email);
-        $("status").textContent = `Copied ${SETTINGS.email}`;
-      } catch {
-        $("status").textContent = SETTINGS.email;
-      }
-    });
-    $("brief").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const subject = encodeURIComponent(`[Portfolio] ${$("fType").value} from ${$("fName").value}`);
-      const body = encodeURIComponent(
-        `Name: ${$("fName").value}\nEmail: ${$("fMail").value}\nNeed: ${$("fType").value}\n\n${$("fAbout").value}`
-      );
-      window.location.href = `mailto:${SETTINGS.email}?subject=${subject}&body=${body}`;
-      $("status").textContent = "Opening email app…";
-    });
-
-    // =====================================================================
-    // Portrait Pixel-Dissolve -> 3D Flying Project Cards Engine
-    // Draws the portrait directly from 56x56 sampled halftone ink pieces.
-    // Scrolling breaks the portrait into 9 3x3 clusters that fly OUT in 3D
-    // depth directly into the exact screen coordinates of each project card
-    // as the camera glides forward through the 3D stage.
-    // =====================================================================
-    const flight = $("flight");
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      flight.classList.add("still");
-    } else {
-      const GAP = 820;
-      const hero = $("hero");
-      const anchor = $("portraitAnchor");
-      const label = $("portraitLabel");
-      const canvas = $("dissolveCanvas");
-      const ctx = canvas.getContext("2d");
-      const pFill = $("progressFill");
-      const pLabel = $("progressLabel");
-
-      flight.style.height = (PROJECTS.length + 1.8) * 92 + "vh";
-
-      const GRID = 54;
-      let particles = [];
-      let pointer = { x: -9999, y: -9999, active: false };
-      let targetT = 0;
-      let smoothT = 0;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      const img = new Image();
-      img.src = "assets/portrait.jpg";
-
-      function resizeCanvas() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(innerWidth * dpr);
-        canvas.height = Math.floor(innerHeight * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function buildParticles() {
-        const sc = document.createElement("canvas");
-        sc.width = GRID;
-        sc.height = GRID;
-        const sctx = sc.getContext("2d");
-        sctx.drawImage(img, 0, 0, GRID, GRID);
-        const data = sctx.getImageData(0, 0, GRID, GRID).data;
-
-        particles = [];
-        for (let gy = 0; gy < GRID; gy++) {
-          for (let gx = 0; gx < GRID; gx++) {
-            const idx = (gy * GRID + gx) * 4;
-            const lum = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
-            const sx = Math.min(2, Math.floor((gx / GRID) * 3));
-            const sy = Math.min(2, Math.floor((gy / GRID) * 3));
-            const seg = sy * 3 + sx;
-            const lx = (gx / GRID) * 3 - sx;
-            const ly = (gy / GRID) * 3 - sy;
-            const seed = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453;
-            const rand = seed - Math.floor(seed);
-
-            particles.push({
-              nx: (gx + 0.5) / GRID,
-              ny: (gy + 0.5) / GRID,
-              seg,
-              lx,
-              ly,
-              lum,
-              dx: 0,
-              dy: 0,
-              jitter: (rand - 0.5) * 0.08,
-              arc: (rand - 0.5) * 56,
-            });
-          }
-        }
-      }
-
-      // Compute exact 3D projected screen position of card i at flight progress t
-      function getCardState(i, t) {
-        const cam = t * PROJECTS.length * GAP;
-        const narrow = innerWidth < 740;
-        const z = -(i + 1) * GAP + cam;
-        const side = i % 2 ? 1 : -1;
-        const x = side * (narrow ? 6 : 23) * innerWidth / 100;
-        const y = ((i % 3) - 1) * (narrow ? 14 : 8.5) * innerHeight / 100;
-        const perspective = 950;
-        const scale = perspective / Math.max(80, perspective - z);
-        const screenX = innerWidth * 0.5 + x * scale;
-        const screenY = innerHeight * 0.54 + y * scale;
-        const cardW = Math.min(380, innerWidth * 0.76) * scale;
-        const cardH = (185 + 78) * scale;
-        const baseOpacity = z > 260 ? Math.max(0, 1 - (z - 260) / 260) : Math.max(0.08, 1 + z / 2800);
-        return { z, side, x, y, scale, screenX, screenY, cardW, cardH, baseOpacity };
-      }
-
-      function ease(u) {
-        return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-      }
-
-      function updateScroll() {
-        const span = Math.max(1, flight.offsetHeight - innerHeight);
-        targetT = Math.min(1, Math.max(0, -flight.getBoundingClientRect().top / span));
-      }
-
-      function frame() {
-        smoothT += (targetT - smoothT) * 0.12;
-        if (Math.abs(targetT - smoothT) < 0.0004) smoothT = targetT;
-
-        // UI progress bar
-        pFill.style.width = `${Math.round(smoothT * 100)}%`;
-        pLabel.textContent = `${Math.round(smoothT * 100)}%`;
-
-        // Hero fades cleanly as portrait breaks apart (t = 0 -> 0.18)
-        const heroAlpha = Math.max(0, 1 - smoothT * 7.2);
-        hero.style.opacity = heroAlpha.toFixed(3);
-        hero.style.visibility = heroAlpha > 0.01 ? "visible" : "hidden";
-        anchor.classList.toggle("is-broken", smoothT > 0.04);
-        label.textContent = smoothT > 0.04 ? "" : "Scroll to dissolve portrait into projects";
-
-        // Update 3D cards (each card materializes cleanly as its pixel shard arrives!)
-        const cardStates = cards.map((c, i) => {
-          const st = getCardState(i, smoothT);
-          // Pixel cluster i leaves the portrait early & lands inside card i
-          const departStart = 0.01 + i * 0.028;
-          const arriveEnd = departStart + 0.15;
-          const shardP = Math.max(0, Math.min(1, (smoothT - departStart) / (arriveEnd - departStart)));
-          const cardMaterialize = Math.max(0, Math.min(1, (shardP - 0.55) / 0.45));
-
-          const opacity = st.baseOpacity * cardMaterialize;
-          c.style.transform = `translate(-50%, -50%) translate3d(${st.x}px, ${st.y}px, ${st.z}px) rotateY(${-st.side * 11}deg)`;
-          c.style.opacity = opacity.toFixed(3);
-          c.style.visibility = opacity > 0.01 ? "visible" : "hidden";
-          return { st, departStart, arriveEnd, shardP };
-        });
-
-        // Draw crisp REAL portrait clipped per 3x3 tile (zero photo-negative inversion!)
-        // As each tile departs (shardP > 0.02), that exact tile disappears and its pixels fly out!
-        ctx.clearRect(0, 0, innerWidth, innerHeight);
-        if (img.complete && img.naturalWidth > 0) {
-          const rect = anchor.getBoundingClientRect();
-          const radius = 26;
-
-          if (rect.width > 0 && rect.height > 0 && smoothT < 0.34) {
-            ctx.save();
-            // Rounded clip matching portrait-anchor frame
-            ctx.beginPath();
-            if (ctx.roundRect) {
-              ctx.roundRect(rect.left, rect.top, rect.width, rect.height, radius);
-            } else {
-              ctx.rect(rect.left, rect.top, rect.width, rect.height);
-            }
-            ctx.clip();
-
-            const tw = rect.width / 3;
-            const th = rect.height / 3;
-            const sw = img.naturalWidth / 3;
-            const sh = img.naturalHeight / 3;
-
-            for (let seg = 0; seg < 9; seg++) {
-              const cs = cardStates[seg];
-              const tileAlpha = Math.max(0, 1 - cs.shardP * 1.45);
-              if (tileAlpha <= 0.01) continue;
-              const sx = seg % 3;
-              const sy = Math.floor(seg / 3);
-              ctx.globalAlpha = tileAlpha * heroAlpha;
-              ctx.drawImage(
-                img,
-                sx * sw,
-                sy * sh,
-                sw,
-                sh,
-                rect.left + sx * tw,
-                rect.top + sy * th,
-                tw + 0.5,
-                th + 0.5
-              );
-            }
-            ctx.restore();
-          }
-
-          // Flying pixels sampled directly with NATURAL brightness (NOT inverted!)
-          if (particles.length > 0 && smoothT > 0.004) {
-            const cellW = rect.width / GRID;
-            const cellH = rect.height / GRID;
-
-            for (let i = 0; i < particles.length; i++) {
-              const p = particles[i];
-              const cs = cardStates[p.seg];
-              const localRaw = Math.max(0, Math.min(1, cs.shardP + p.jitter));
-              if (localRaw <= 0.01 || localRaw >= 0.99) continue;
-
-              // Skip pure paper edges only slightly so face + sweater travel clearly
-              if (p.lum > 0.93 && p.lum < 0.99) continue;
-
-              const bx = rect.left + p.nx * rect.width;
-              const by = rect.top + p.ny * rect.height;
-              const e = ease(localRaw);
-              const ex = cs.st.screenX + (p.lx - 0.5) * cs.st.cardW * 0.88;
-              const ey = cs.st.screenY + (p.ly - 0.5) * cs.st.cardH * 0.86;
-              const arc = Math.sin(e * Math.PI);
-
-              const cx = bx + (ex - bx) * e + p.arc * arc;
-              const cy = by + (ey - by) * e - arc * 26;
-
-              const fade = localRaw > 0.68 ? Math.max(0, 1 - (localRaw - 0.68) / 0.32) : Math.min(1, localRaw * 5);
-              const alpha = fade * 0.92;
-              if (alpha < 0.03) continue;
-
-              // True natural luminance shade matching the real portrait!
-              const shade = Math.round(24 + p.lum * 224);
-              const pw = Math.max(2, cellW * (0.85 + arc * 1.1));
-              const ph = Math.max(1.6, cellH * (0.78 + (1 - arc) * 0.15));
-              ctx.fillStyle = `rgba(${shade},${shade},${shade},${alpha.toFixed(3)})`;
-              ctx.fillRect(cx - pw * 0.5, cy - ph * 0.5, pw, ph);
-            }
-          }
-        }
-
-        requestAnimationFrame(frame);
-      }
-
-      anchor.addEventListener("pointermove", (e) => {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-        pointer.active = true;
-      });
-      anchor.addEventListener("pointerleave", () => {
-        pointer.active = false;
-      });
-
-      $("flyBtn").addEventListener("click", () => {
-        const span = flight.offsetHeight - innerHeight;
-        window.scrollTo({ top: flight.offsetTop + span * 0.24, behavior: "smooth" });
-      });
-
-      addEventListener("scroll", updateScroll, { passive: true });
-      addEventListener("resize", () => {
-        resizeCanvas();
-        updateScroll();
-      });
-
-      resizeCanvas();
-      updateScroll();
-      img.onload = () => {
-        buildParticles();
-        requestAnimationFrame(frame);
-      };
-      img.onerror = () => flight.classList.add("still");
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
