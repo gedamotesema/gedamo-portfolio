@@ -1,9 +1,11 @@
 # Gedamo Tesema Portfolio
 
-Static 3D-flight portfolio hosted on **GitHub Pages**:
+Editorial Ethiopian-inspired developer portfolio hosted on **GitHub Pages**:
 [https://gedamotesema.github.io/gedamo-portfolio/](https://gedamotesema.github.io/gedamo-portfolio/)
 
-Built with clean HTML, CSS, and JavaScript inspired by the provided `portfolio-app` layout:
-- Sticky 3D scroll flight stage with procedural canvas artwork
-- Live Addis Ababa clock, Work / About / Contact dialogs
-- Zero backend needed so it stays online 24/7 on GitHub Pages
+Built around three Ethiopian heritage chapters:
+- **Walia Ibex (`ዋልያ`)**: AI Engineering, Computer Vision, and Machine Learning
+- **Jebena & Coffee (`ጀበና`)**: Software Developer at Jamii.one Ethiopia, Wachemo University (4th Year Software Engineering), and technical craft
+- **Mesob (`መሶብ`)**: Selected Projects bento showcase with interactive case-note dialogs
+
+Supports **Roasted Espresso Dark** and **Teff Parchment Light** modes with zero build dependencies.
