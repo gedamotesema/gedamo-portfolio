@@ -239,14 +239,31 @@ setInterval(updateClock, 30000);
 
 // ---------- Interactive Craft / Skill Tabs ----------
 const skillPanel = document.getElementById("skillPanel");
+const SKILL_TONE = {
+  ai: "gold",
+  fullstack: "clay",
+  backend: "moss",
+  iot: "linen",
+};
+
+function skillAbbr(name) {
+  const words = name.replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/).filter(Boolean);
+  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+  return name.slice(0, 2).toUpperCase();
+}
+
 function renderSkills(groupKey) {
   const items = SKILL_GROUPS[groupKey] || [];
+  const tone = SKILL_TONE[groupKey] || "gold";
   skillPanel.innerHTML = items
     .map(
       ([name, desc]) => `
-      <div class="skill-chip">
-        <strong>${name}</strong>
-        <span>${desc}</span>
+      <div class="skill-chip" data-tone="${tone}">
+        <div class="skill-icon-well" aria-hidden="true">${skillAbbr(name)}</div>
+        <div class="skill-chip-copy">
+          <strong>${name}</strong>
+          <span>${desc}</span>
+        </div>
       </div>`
     )
     .join("");
@@ -309,29 +326,45 @@ function renderProjects(filter = "all") {
       : "";
 
     card.innerHTML = `
-      <div class="proj-top">
-        <div class="proj-icon ${iconTone}">${ICONS[p.icon] || ICONS.layers}</div>
-        <div class="proj-meta">
-          <span class="proj-badge">${p.badge}</span>
+      <div class="proj-plate ${iconTone ? `tone-${iconTone}` : ""}">
+        <span class="proj-badge">${p.badge}</span>
+        <div class="proj-plate-icon">${ICONS[p.icon] || ICONS.layers}</div>
+        <span class="proj-arrow" aria-hidden="true">↗</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-title-row">
+          <h3>${p.title}</h3>
           <span class="proj-idx">0${idx + 1}</span>
         </div>
-      </div>
-      <h3>${p.title}</h3>
-      <p>${p.summary}</p>
-      <div class="tag-row">
-        ${p.tags.slice(0, 5).map((t) => `<span>${t}</span>`).join("")}
-        ${p.privateNote ? `<span>${p.privateNote}</span>` : ""}
-      </div>
-      <div class="proj-foot">
-        <span>Case notes →</span>
-        <div class="proj-foot-links">${demoLink}${codeLink}</div>
+        <p>${p.summary}</p>
+        <div class="tag-row">
+          ${p.tags.slice(0, 4).map((t) => `<span>${t}</span>`).join("")}
+          ${p.privateNote ? `<span>${p.privateNote}</span>` : ""}
+        </div>
+        <div class="proj-foot">
+          <div class="proj-foot-links">${demoLink}${codeLink}</div>
+          <span class="proj-case-pill">Case notes ↗</span>
+        </div>
       </div>
     `;
 
     card.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
       const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      const px = e.clientX - r.left;
+      const py = e.clientY - r.top;
+      card.style.setProperty("--mx", `${px}px`);
+      card.style.setProperty("--my", `${py}px`);
+      if (!reducedMotion) {
+        const ry = ((px / r.width) - 0.5) * 6.5;
+        const rx = -((py / r.height) - 0.5) * 6.5;
+        card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+      }
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
     });
     card.addEventListener("click", () => openProject(p));
     card.addEventListener("keydown", (e) => {
@@ -449,7 +482,10 @@ const io = new IntersectionObserver(
   },
   { threshold: 0.12 }
 );
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+document.querySelectorAll(".reveal").forEach((el, i) => {
+  el.style.setProperty("--reveal-delay", `${Math.min(i % 4, 3) * 70}ms`);
+  io.observe(el);
+});
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
