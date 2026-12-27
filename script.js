@@ -571,3 +571,55 @@ if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").ma
     ring.classList.add("is-hidden");
   });
 }
+
+// ---------- Mobile Bottom Dock Active Section Tracking & Deck Counter ----------
+const dockItems = Array.from(document.querySelectorAll(".dock-item[data-section]"));
+if (dockItems.length > 0 && "IntersectionObserver" in window) {
+  const sectionIds = dockItems.map((el) => el.dataset.section);
+  const setActiveDock = (id) => {
+    dockItems.forEach((el) => el.classList.toggle("active", el.dataset.section === id));
+  };
+
+  const dockObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible[0]) setActiveDock(visible[0].target.id);
+    },
+    { threshold: [0.2, 0.45, 0.7], rootMargin: "-15% 0px -30% 0px" }
+  );
+
+  sectionIds.forEach((id) => {
+    const sec = document.getElementById(id);
+    if (sec) dockObserver.observe(sec);
+  });
+}
+
+const projDeckCount = document.getElementById("projDeckCount");
+const projDeckMeta = document.getElementById("projDeckMeta");
+function updateProjDeckCounter() {
+  if (!projDeckCount || !grid) return;
+  const total = grid.children.length;
+  if (total === 0) {
+    if (projDeckMeta) projDeckMeta.style.opacity = "0";
+    return;
+  }
+  if (projDeckMeta) projDeckMeta.style.opacity = "1";
+  const firstCard = grid.children[0];
+  const step = firstCard ? firstCard.getBoundingClientRect().width + 14 : 1;
+  const idx = Math.max(1, Math.min(total, Math.round(grid.scrollLeft / step) + 1));
+  const pad = (n) => String(n).padStart(2, "0");
+  projDeckCount.textContent = `${pad(idx)} / ${pad(total)}`;
+}
+
+if (grid) {
+  grid.addEventListener("scroll", updateProjDeckCounter, { passive: true });
+  document.querySelectorAll(".filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      grid.scrollTo({ left: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      setTimeout(updateProjDeckCounter, 60);
+    });
+  });
+  updateProjDeckCounter();
+}
