@@ -1459,3 +1459,163 @@ dialog::backdrop {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- Custom Ethiopian Tilet Cursor (Fine Pointer Only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor .proj-card,
+  body.has-custom-cursor .tab-btn,
+  body.has-custom-cursor .filter-pill,
+  body.has-custom-cursor .theme-btn,
+  body.has-custom-cursor .dossier-card,
+  body.has-custom-cursor .skill-chip,
+  body.has-custom-cursor .contact-line {
+    cursor: none;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select,
+  body.has-custom-cursor [contenteditable="true"] {
+    cursor: text;
+  }
+
+  body.has-custom-cursor:has(dialog[open]),
+  body.has-custom-cursor:has(dialog[open]) * {
+    cursor: auto;
+  }
+
+  body.has-custom-cursor:has(dialog[open]) button,
+  body.has-custom-cursor:has(dialog[open]) a,
+  body.has-custom-cursor:has(dialog[open]) select {
+    cursor: pointer;
+  }
+
+  body.has-custom-cursor:has(dialog[open]) input,
+  body.has-custom-cursor:has(dialog[open]) textarea {
+    cursor: text;
+  }
+
+  body.has-custom-cursor:has(dialog[open]) .tilet-cursor-core,
+  body.has-custom-cursor:has(dialog[open]) .tilet-cursor-ring {
+    opacity: 0 !important;
+  }
+
+  .tilet-cursor-core,
+  .tilet-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    will-change: transform, opacity, width, height, border-radius;
+    opacity: 1;
+  }
+
+  .tilet-cursor-core {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border: 1px solid var(--bg);
+    box-shadow: 0 0 0 1px rgba(212, 163, 79, 0.25);
+    transform: translate(-50%, -50%) rotate(45deg);
+    transition:
+      opacity 0.2s var(--ease),
+      background 0.22s var(--ease),
+      width 0.22s var(--ease),
+      height 0.22s var(--ease);
+  }
+
+  .tilet-cursor-ring {
+    width: 28px;
+    height: 28px;
+    border: 1.25px solid var(--gold);
+    border-radius: 2px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%) rotate(45deg);
+    transition:
+      opacity 0.22s var(--ease),
+      width 0.28s var(--ease),
+      height 0.28s var(--ease),
+      border-radius 0.28s var(--ease),
+      border-color 0.22s var(--ease),
+      background 0.24s var(--ease);
+  }
+
+  .tilet-cursor-label {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #140f08;
+    opacity: 0;
+    transform: scale(0.75);
+    transition: opacity 0.18s var(--ease), transform 0.22s var(--ease);
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  /* Hidden when pointer leaves window or over text fields */
+  .tilet-cursor-core.is-hidden,
+  .tilet-cursor-ring.is-hidden,
+  .tilet-cursor-core.is-text,
+  .tilet-cursor-ring.is-text {
+    opacity: 0;
+  }
+
+  /* Interactive hover state: diamond turns into terracotta square reticle */
+  .tilet-cursor-core.is-hover {
+    width: 6px;
+    height: 6px;
+    background: var(--clay);
+  }
+
+  .tilet-cursor-ring.is-hover {
+    width: 40px;
+    height: 40px;
+    border-color: var(--clay);
+    background: var(--clay-soft);
+    border-radius: 8px;
+  }
+
+  /* Portrait / heritage photography viewfinder state */
+  .tilet-cursor-core.is-media {
+    width: 6px;
+    height: 6px;
+    background: var(--paper);
+    border-color: var(--gold);
+  }
+
+  .tilet-cursor-ring.is-media {
+    width: 46px;
+    height: 46px;
+    border-color: var(--gold);
+    background: rgba(212, 163, 79, 0.08);
+    border-radius: 4px;
+  }
+
+  /* Project card state: warm brass VIEW pill */
+  .tilet-cursor-core.is-card {
+    opacity: 0;
+  }
+
+  .tilet-cursor-ring.is-card {
+    width: 68px;
+    height: 28px;
+    border-radius: 999px;
+    border-color: var(--gold);
+    background: var(--gold);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+  }
+
+  .tilet-cursor-ring.is-card .tilet-cursor-label {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
