@@ -74,6 +74,7 @@ body.parchment {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -83,8 +84,12 @@ body {
   font-family: var(--font-body);
   font-size: 15.5px;
   line-height: 1.62;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+main {
+  overflow-x: clip;
 }
 
 a {
@@ -1642,7 +1647,10 @@ dialog::backdrop {
   /* Slimmer floating top bar showing brand + live Addis clock + theme toggle */
   .nav-wrap {
     top: max(10px, env(safe-area-inset-top, 0px));
-    width: calc(100vw - 20px);
+    left: 10px;
+    right: 10px;
+    transform: none;
+    width: auto;
   }
 
   .nav {
@@ -1678,11 +1686,14 @@ dialog::backdrop {
   /* Bottom Floating Chapter Dock (Thumb Zone) */
   .mobile-dock {
     position: fixed;
-    left: 50%;
+    left: 10px;
+    right: 10px;
     bottom: max(12px, env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%);
+    transform: none;
     z-index: 80;
-    width: min(392px, calc(100vw - 20px));
+    width: auto;
+    max-width: 400px;
+    margin: 0 auto;
     padding: 6px;
     border-radius: 999px;
     background: var(--surface-glass);
