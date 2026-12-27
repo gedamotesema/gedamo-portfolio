@@ -1,261 +1,370 @@
+/* =========================================================================
+   Gedamo Tesema | Ethiopian Editorial Portfolio Interactions
+   ========================================================================= */
+
+const ICONS = {
+  robot: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="10" x="4" y="8" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M2 13h2M20 13h2M7 18v2M17 18v2"/></svg>`,
+  megaphone: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`,
+  community: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  weather: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.95 12.65a4 4 0 0 0-5.93-4.13"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>`,
+  payment: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>`,
+  analytics: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  building: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>`,
+  layers: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+};
+
+const SKILL_GROUPS = {
+  ai: [
+    ["Python", "Primary ML language"],
+    ["OpenCV", "Vision & YuNet / SFace"],
+    ["PyTorch", "Model pipelines"],
+    ["YOLO Detection", "Custom training & eval"],
+    ["Road Segmentation", "mIoU readiness gates"],
+    ["Temporal Tracking", "Behavior & dwell logic"],
+    ["FastAPI Inference", "Real-time MJPEG & WS"],
+    ["Dataset Validation", "Annotation & splits"],
+  ],
+  fullstack: [
+    ["TypeScript", "Strict end-to-end apps"],
+    ["React", "Dashboards & interactive UI"],
+    ["Next.js", "App Router web apps"],
+    ["Expo / React Native", "Android & cross-platform"],
+    ["Vite", "Fast modern bundling"],
+    ["Tailwind CSS", "Design systems"],
+    ["Three.js", "Interactive 3D digital twins"],
+    ["Playwright", "E2E automated testing"],
+  ],
+  backend: [
+    ["Node.js", "Production APIs & tooling"],
+    ["Express", "REST services & middleware"],
+    ["GraphQL", "Internal data & reporting"],
+    ["MongoDB", "Document persistence"],
+    ["SQLite", "Offline-first storage"],
+    ["Docker Compose", "Containerized deploys"],
+    ["Chapa API", "Payment gateway flows"],
+    ["Auth & Security", "JWT, scrypt, RBAC"],
+  ],
+  iot: [
+    ["ESP32 DevKit", "Motors, sensors & WS"],
+    ["ESP32-CAM", "Low-latency MJPEG stream"],
+    ["HC-SR04 Ultrasonic", "Obstacle radar arrays"],
+    ["MPU6050 IMU", "Live pitch & roll tilt"],
+    ["DHT11 & BMP280", "Weather telemetry nodes"],
+    ["DFPlayer Mini", "UART audio alerts"],
+    ["MQTT / WebSockets", "Real-time device sync"],
+    ["C++ / Arduino", "Embedded firmware"],
+  ],
+};
+
 const PROJECTS = [
+  {
+    id: "campus-patrol-robot",
+    title: "Campus Patrol Robot",
+    category: ["ai", "iot"],
+    badge: "AI / Robotics Flagship",
+    icon: "robot",
+    tone: "moss",
+    featured: true,
+    summary:
+      "Offline-first autonomous and manual patrol platform combining dual ESP32 boards, FastAPI + OpenCV ML inference, offline face matching, a Three.js 3D twin with live ultrasonic radar, and an Expo Android app.",
+    highlights: [
+      "Four real-time road detections (trash, staying too long, slow crossing, clothing colour rules) with SQLite incident storage and CSV/PDF export.",
+      "Offline YuNet + SFace face recognition triggered automatically on colour-rule matches with zoomed face crops.",
+      "Dual ESP32 firmware with latched manual driving, MPU6050 3D tilt, camera pan servo, DFPlayer alerts, and RGB strobe feedback.",
+      "Role-based auth (admin/guard) with scrypt password hashing, password change, session revocation, and Expo mobile monitoring.",
+    ],
+    tags: ["Python", "FastAPI", "OpenCV", "Three.js", "React", "Expo", "ESP32"],
+    repoUrl: "https://github.com/gedamotesema/campus-patrol-robot",
+    privateNote: "Private repo",
+  },
   {
     id: "yastewawku",
     title: "Yastewawku",
-    category: "fullstack",
-    categoryLabel: "Full-Stack",
+    category: ["fullstack"],
+    badge: "Live Product",
+    icon: "megaphone",
+    tone: "gold",
     summary:
-      "Ethiopian micro-creator marketing platform built as a TypeScript monorepo with a live brand dashboard deployed on Vercel.",
+      "Ethiopian micro-creator marketing platform monorepo featuring a backend API, brand dashboard, creator miniapp, creator portal, and Playwright E2E tests.",
     highlights: [
-      "Monorepo workspaces covering backend API, brand dashboard, creator miniapp, and creator portal.",
-      "End-to-end automated verification with Playwright test suites.",
-      "Live brand dashboard hosted on Vercel.",
+      "Structured as a multi-package TypeScript monorepo.",
+      "Includes Playwright end-to-end tests and automated seed scripts.",
+      "Brand dashboard live on Vercel.",
     ],
-    tags: ["TypeScript", "Node.js", "React", "Monorepo", "Playwright"],
+    tags: ["TypeScript", "Node.js", "React", "Playwright", "Vercel"],
     repoUrl: "https://github.com/gedamotesema/Yastewawku",
     demoUrl: "https://yastewawku-brand.vercel.app",
   },
   {
     id: "digital-edir",
     title: "Digital-Edir",
-    category: "fullstack",
-    categoryLabel: "Full-Stack",
+    category: ["fullstack"],
+    badge: "Production-Ready",
+    icon: "community",
+    tone: "clay",
     summary:
-      "Production-ready management platform for Ethiopian Edir mutual-aid associations covering members, contributions, disbursements, and analytics.",
+      "Full-stack management platform for Ethiopian Edir mutual-aid associations covering members, monthly contributions, funeral case disbursements, attendance, and analytics.",
     highlights: [
-      "Clean layered backend architecture with Node.js, Express, MongoDB, Zod validation, JWT auth, Helmet, and rate limiting.",
-      "React + Vite + Tailwind CSS web dashboard with API documentation.",
-      "Containerized deployment setup with Docker Compose and DevOps guide.",
+      "Layered backend with Express, MongoDB, Zod validation, JWT auth, Helmet, and rate limiting.",
+      "React + Vite + Tailwind CSS frontend with interactive API documentation.",
+      "Docker Compose setup and DevOps deployment guide.",
     ],
     tags: ["TypeScript", "Express", "MongoDB", "React", "Docker"],
     repoUrl: "https://github.com/gedamotesema/Digital-Edir",
   },
   {
-    id: "campus-patrol-robot",
-    title: "Campus Patrol Robot",
-    category: "iot",
-    categoryLabel: "IoT & Robotics",
-    summary:
-      "Offline-first patrol robot combining dual ESP32 firmware, FastAPI + OpenCV inference, an interactive Three.js 3D twin, and an Expo Android app.",
-    highlights: [
-      "Four real-time road detections with SQLite incident storage, review workflow, and CSV/PDF exports.",
-      "Live dual ultrasonic radar and MPU6050 tilt telemetry rendered on a 3D robot twin.",
-      "Role-based auth (admin/guard) with scrypt hashing, password change, and Expo mobile monitoring.",
-    ],
-    tags: ["Python", "FastAPI", "React", "Three.js", "Expo", "ESP32", "OpenCV"],
-    repoUrl: "https://github.com/gedamotesema/campus-patrol-robot",
-    isPrivateNote: "Private repo",
-  },
-  {
-    id: "edir-chapa",
-    title: "Edir Chapa Integration",
-    category: "fullstack",
-    categoryLabel: "Full-Stack",
-    summary:
-      "Digital monthly contribution collection system for Edir groups integrated with the Chapa payment gateway.",
-    highlights: [
-      "Express API handling contribution tracking and Chapa checkout flows.",
-      "Includes environment template and Render deployment configuration.",
-    ],
-    tags: ["JavaScript", "Node.js", "Express", "Chapa API"],
-    repoUrl: "https://github.com/gedamotesema/Edir-chapa_intg",
-  },
-  {
     id: "wachemo-weather",
     title: "Wachemo Weather Station",
-    category: "iot",
-    categoryLabel: "IoT & Robotics",
+    category: ["iot"],
+    badge: "IoT System",
+    icon: "weather",
+    tone: "moss",
     summary:
-      "IoT weather monitoring station for Wachemo University using ESP32 sensors, a Node.js backend, React dashboard, and Expo mobile app.",
+      "IoT weather monitoring station for Wachemo University using ESP32 sensors (DHT11 + BMP280), Node.js backend, React dashboard, and Expo mobile app.",
     highlights: [
-      "Reads temperature, humidity, and pressure from DHT11 and BMP280 sensors.",
-      "End-to-end delivery from microcontroller to web and mobile interfaces.",
+      "Streams temperature, humidity, and pressure from embedded hardware to cloud and mobile clients.",
+      "End-to-end delivery spanning firmware, API, web, and Android.",
     ],
     tags: ["ESP32", "DHT11", "BMP280", "Node.js", "React", "Expo"],
     repoUrl: "https://github.com/gedamotesema/Wachemo-weather-station",
   },
   {
-    id: "property-broker",
-    title: "Online House & Property Broker System",
-    category: "academic",
-    categoryLabel: "Full-Stack Web",
+    id: "edir-chapa",
+    title: "Edir Chapa Integration",
+    category: ["fullstack"],
+    badge: "Payments",
+    icon: "payment",
+    tone: "gold",
     summary:
-      "Web platform for property listings, broker and user dashboards, messaging, and account management.",
+      "Digital monthly contribution collection system for Edir groups integrated directly with the Chapa payment gateway.",
     highlights: [
-      "Role-specific admin and user dashboards with property management workflows.",
-      "In-app messaging, profile settings, and password reset backed by SQL.",
+      "Node.js + Express backend automating payment initialization and verification.",
+      "Includes environment templates and Render deployment configuration.",
     ],
-    tags: ["PHP", "SQL", "JavaScript", "HTML", "CSS"],
-    repoUrl: "https://github.com/gedamotesema/ONLINE-HOUSE-AND-PROPERTY-BROKER-SYSTEM-",
+    tags: ["JavaScript", "Node.js", "Express", "Chapa API"],
+    repoUrl: "https://github.com/gedamotesema/Edir-chapa_intg",
+  },
+  {
+    id: "data-reporting",
+    title: "Data Export & Reporting",
+    category: ["fullstack"],
+    badge: "Jamii.one Ethiopia",
+    icon: "analytics",
+    tone: "clay",
+    summary:
+      "Internal operations tooling built at Jamii.one Ethiopia pulling live data from a GraphQL API for exports, reporting, and activity dashboards.",
+    highlights: [
+      "Streamlines operational visibility and field program reporting.",
+      "Built on Node.js and GraphQL for reliable structured extraction.",
+    ],
+    tags: ["Node.js", "GraphQL", "Operations", "Dashboards"],
   },
   {
     id: "truth",
     title: "TRUTH",
-    category: "fullstack",
-    categoryLabel: "Full-Stack",
+    category: ["fullstack"],
+    badge: "Web App",
+    icon: "shield",
+    tone: "gold",
     summary:
-      "Modern web application built with Next.js and TypeScript with deployment guide included.",
+      "Modern Next.js and TypeScript web application structured with App Router, ESLint, and deployment documentation.",
     highlights: [
-      "Structured with Next.js App Router, TypeScript, and ESLint.",
+      "Type-safe Next.js frontend with clean project conventions.",
     ],
     tags: ["Next.js", "TypeScript", "React"],
     repoUrl: "https://github.com/gedamotesema/TRUTH",
   },
   {
-    id: "java-stp",
-    title: "Property Management Domain (Java)",
-    category: "academic",
-    categoryLabel: "Academic",
+    id: "property-broker",
+    title: "Property Broker System",
+    category: ["academic", "fullstack"],
+    badge: "Full-Stack Web",
+    icon: "building",
+    tone: "clay",
     summary:
-      "Object-oriented property management system with invoices, receipts, notifications, and unit tests in Java.",
+      "Full-stack PHP & SQL platform for property listings, broker/admin dashboards, messaging, and account management.",
     highlights: [
-      "Models brokers, landlords, tenants, transactions, reports, and notifications.",
-      "Includes unit test classes for Landlord and Tenant logic.",
+      "Admin and user dashboards, listing management, messaging, and password reset.",
+      "Backed by relational SQL schema.",
+    ],
+    tags: ["PHP", "SQL", "JavaScript", "HTML/CSS"],
+    repoUrl: "https://github.com/gedamotesema/ONLINE-HOUSE-AND-PROPERTY-BROKER-SYSTEM-",
+  },
+  {
+    id: "property-java",
+    title: "Property Domain (Java)",
+    category: ["academic"],
+    badge: "OOP & Testing",
+    icon: "layers",
+    tone: "moss",
+    summary:
+      "Object-oriented property management system built in Java modeling brokers, landlords, tenants, invoices, receipts, and unit tests.",
+    highlights: [
+      "Clean domain classes for transactions, notifications, and reporting.",
+      "Includes unit test suites for Landlord and Tenant logic.",
     ],
     tags: ["Java", "OOP", "Unit Testing"],
     repoUrl: "https://github.com/gedamotesema/Software-tools-and-practices-project",
   },
-  {
-    id: "cloud-lab",
-    title: "Cloud Computing Lab",
-    category: "academic",
-    categoryLabel: "Academic",
-    summary:
-      "Static website hosted on GitHub Pages demonstrating web hosting, storage-as-a-service, and CloudSim simulation.",
-    highlights: [
-      "Demonstrates practical cloud concepts in a lightweight hosted site.",
-    ],
-    tags: ["HTML", "GitHub Pages", "CloudSim"],
-    repoUrl: "https://github.com/gedamotesema/cloud-lab-group01",
-  },
 ];
 
-const grid = document.getElementById("projectsGrid");
-const chips = document.querySelectorAll(".chip");
-const modal = document.getElementById("projectModal");
-const modalClose = document.getElementById("modalClose");
-const toastEl = document.getElementById("toast");
+// ---------- Theme Toggle (Roasted Espresso Dark <-> Teff Parchment Light) ----------
+const themeBtn = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+function setTheme(mode) {
+  const light = mode === "parchment";
+  document.body.classList.toggle("parchment", light);
+  themeIcon.textContent = light ? "☾" : "☀";
+}
+setTheme(localStorage.getItem("gt_eth_theme") || "dark");
+themeBtn.addEventListener("click", () => {
+  const next = document.body.classList.contains("parchment") ? "dark" : "parchment";
+  localStorage.setItem("gt_eth_theme", next);
+  setTheme(next);
+});
 
-function badgeClass(category) {
-  if (category === "iot") return "badge iot";
-  if (category === "academic") return "badge academic";
-  return "badge";
+// ---------- Live Addis Ababa Clock ----------
+const clockEl = document.getElementById("clock");
+function updateClock() {
+  const t = new Date().toLocaleTimeString("en-GB", {
+    timeZone: "Africa/Addis_Ababa",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  clockEl.textContent = `ADD ${t}`;
+}
+updateClock();
+setInterval(updateClock, 30000);
+
+// ---------- Interactive Craft / Skill Tabs ----------
+const skillPanel = document.getElementById("skillPanel");
+function renderSkills(groupKey) {
+  const items = SKILL_GROUPS[groupKey] || [];
+  skillPanel.innerHTML = items
+    .map(
+      ([name, desc]) => `
+      <div class="skill-chip">
+        <strong>${name}</strong>
+        <span>${desc}</span>
+      </div>`
+    )
+    .join("");
+}
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderSkills(btn.dataset.tab);
+  });
+});
+renderSkills("ai");
+
+// ---------- Projects Bento Grid + Spotlight Hover + Dialog ----------
+const grid = document.getElementById("projectsGrid");
+const pDlg = document.getElementById("projectDialog");
+const cDlg = document.getElementById("contactDialog");
+
+function openProject(p) {
+  const iconEl = document.getElementById("dlgIcon");
+  iconEl.className = `proj-icon ${p.tone === "gold" ? "" : p.tone}`;
+  iconEl.innerHTML = ICONS[p.icon] || ICONS.layers;
+  document.getElementById("dlgBadge").textContent = p.privateNote
+    ? `${p.badge} · ${p.privateNote}`
+    : p.badge;
+  document.getElementById("dlgTitle").textContent = p.title;
+  document.getElementById("dlgDesc").textContent = p.summary;
+  document.getElementById("dlgHighlights").innerHTML = p.highlights
+    .map((h) => `<li>${h}</li>`)
+    .join("");
+  document.getElementById("dlgTags").innerHTML = p.tags
+    .map((t) => `<span>${t}</span>`)
+    .join("");
+
+  const demo = document.getElementById("dlgDemo");
+  const repo = document.getElementById("dlgRepo");
+  demo.hidden = !p.demoUrl;
+  if (p.demoUrl) demo.href = p.demoUrl;
+  repo.hidden = !p.repoUrl;
+  if (p.repoUrl) repo.href = p.repoUrl;
+  pDlg.showModal();
 }
 
 function renderProjects(filter = "all") {
-  const list = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const shown =
+    filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category.includes(filter));
   grid.innerHTML = "";
 
-  list.forEach((p) => {
-    const segNum = PROJECTS.indexOf(p) + 1;
+  shown.forEach((p, idx) => {
     const card = document.createElement("article");
-    card.className = "project-card";
-    card.dataset.projectId = p.id;
+    card.className = `proj-card ${filter === "all" && p.featured ? "is-featured" : ""}`;
     card.tabIndex = 0;
 
-    const tagHtml = p.tags.slice(0, 4).map((t) => `<span>${t}</span>`).join("");
-    const privBadge = p.isPrivateNote ? `<span class="badge private">${p.isPrivateNote}</span>` : "";
+    const iconTone = p.tone === "gold" ? "" : p.tone;
     const demoLink = p.demoUrl
       ? `<a href="${p.demoUrl}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">Live ↗</a>`
       : "";
+    const codeLink = p.repoUrl
+      ? `<a href="${p.repoUrl}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">Code ↗</a>`
+      : "";
 
     card.innerHTML = `
-      <div class="project-top">
-        <span class="${badgeClass(p.category)}">${p.categoryLabel}</span>
-        <span class="seg-idx">0${segNum} / 09</span>
+      <div class="proj-top">
+        <div class="proj-icon ${iconTone}">${ICONS[p.icon] || ICONS.layers}</div>
+        <div class="proj-meta">
+          <span class="proj-badge">${p.badge}</span>
+          <span class="proj-idx">0${idx + 1}</span>
+        </div>
       </div>
       <h3>${p.title}</h3>
       <p>${p.summary}</p>
-      <div class="tag-list">${tagHtml} ${privBadge}</div>
-      <div class="project-foot">
-        <span>Details →</span>
-        <div class="project-foot-links">
-          ${demoLink}
-          <a href="${p.repoUrl}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">Code ↗</a>
-        </div>
+      <div class="tag-row">
+        ${p.tags.slice(0, 5).map((t) => `<span>${t}</span>`).join("")}
+        ${p.privateNote ? `<span>${p.privateNote}</span>` : ""}
+      </div>
+      <div class="proj-foot">
+        <span>Case notes →</span>
+        <div class="proj-foot-links">${demoLink}${codeLink}</div>
       </div>
     `;
 
-    card.addEventListener("click", () => openModal(p));
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+    card.addEventListener("click", () => openProject(p));
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openModal(p);
+        openProject(p);
       }
     });
     grid.appendChild(card);
   });
 }
 
-function openModal(project) {
-  document.getElementById("modalCategory").className = badgeClass(project.category);
-  document.getElementById("modalCategory").textContent = project.isPrivateNote
-    ? `${project.categoryLabel} · ${project.isPrivateNote}`
-    : project.categoryLabel;
-  document.getElementById("modalTitle").textContent = project.title;
-  document.getElementById("modalDesc").textContent = project.summary;
-  document.getElementById("modalHighlights").innerHTML = project.highlights
-    .map((h) => `<li>${h}</li>`)
-    .join("");
-  document.getElementById("modalTags").innerHTML = project.tags
-    .map((t) => `<span>${t}</span>`)
-    .join("");
-
-  const links = [];
-  if (project.demoUrl) {
-    links.push(`<a class="btn btn-primary" href="${project.demoUrl}" target="_blank" rel="noreferrer">Live Demo ↗</a>`);
-  }
-  links.push(
-    `<a class="btn ${project.demoUrl ? "btn-secondary" : "btn-primary"}" href="${project.repoUrl}" target="_blank" rel="noreferrer">View on GitHub ↗</a>`
-  );
-  document.getElementById("modalLinks").innerHTML = links.join("");
-
-  modal.hidden = false;
-}
-
-function closeModal() {
-  modal.hidden = true;
-}
-
-modalClose.addEventListener("click", closeModal);
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) closeModal();
+document.querySelectorAll(".filter-pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    document.querySelectorAll(".filter-pill").forEach((x) => x.classList.remove("active"));
+    pill.classList.add("active");
+    renderProjects(pill.dataset.filter);
+  });
 });
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !modal.hidden) closeModal();
-});
+renderProjects("all");
 
-chips.forEach((chip) => {
-  chip.addEventListener("click", () => {
-    chips.forEach((c) => c.classList.remove("active"));
-    chip.classList.add("active");
-    renderProjects(chip.dataset.filter);
+// ---------- Dialog Controls ----------
+document.getElementById("dlgClose").addEventListener("click", () => pDlg.close());
+document.getElementById("contactClose").addEventListener("click", () => cDlg.close());
+document.getElementById("openBriefBtn").addEventListener("click", () => cDlg.showModal());
+[pDlg, cDlg].forEach((d) => {
+  d.addEventListener("click", (e) => {
+    if (e.target === d) d.close();
   });
 });
 
-// Build 3x3 interactive portrait segment overlay mapping each tile -> 1 project
-const segGrid = document.getElementById("segmentGrid");
-const segTiles = [];
-PROJECTS.forEach((proj, idx) => {
-  const tile = document.createElement("button");
-  tile.type = "button";
-  tile.className = "seg-tile";
-  tile.innerHTML = `<span class="seg-num">0${idx + 1}</span><span class="seg-label">0${idx + 1} ${proj.title}</span>`;
-  tile.addEventListener("click", () => {
-    const targetCard = document.querySelector(`[data-project-id="${proj.id}"]`);
-    if (targetCard) {
-      targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
-      targetCard.classList.add("is-highlighted");
-      setTimeout(() => targetCard.classList.remove("is-highlighted"), 1600);
-    } else {
-      openModal(proj);
-    }
-  });
-  segGrid.appendChild(tile);
-  segTiles.push(tile);
-});
-
-// Copy email helper
+// ---------- Copy Email & Contact Form ----------
+const toastEl = document.getElementById("toast");
 let toastTimer = null;
 function showToast(msg) {
   toastEl.textContent = msg;
@@ -267,369 +376,79 @@ function showToast(msg) {
 }
 
 document.getElementById("copyEmailBtn").addEventListener("click", async () => {
-  const email = "tesemagedamo@gmail.com";
   try {
-    await navigator.clipboard.writeText(email);
+    await navigator.clipboard.writeText("tesemagedamo@gmail.com");
     showToast("Copied tesemagedamo@gmail.com");
   } catch {
-    showToast(email);
+    showToast("tesemagedamo@gmail.com");
   }
 });
 
-// Theme toggle (dark default)
-const themeBtn = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
-function applyTheme(theme) {
-  const isLight = theme === "light";
-  document.body.classList.toggle("light", isLight);
-  themeIcon.textContent = isLight ? "☾" : "☀";
-}
-applyTheme(localStorage.getItem("gt_theme") || "dark");
-themeBtn.addEventListener("click", () => {
-  const next = document.body.classList.contains("light") ? "dark" : "light";
-  localStorage.setItem("gt_theme", next);
-  applyTheme(next);
+document.getElementById("briefForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("fName").value.trim();
+  const email = document.getElementById("fEmail").value.trim();
+  const topic = document.getElementById("fTopic").value;
+  const msg = document.getElementById("fMsg").value.trim();
+  const subject = encodeURIComponent(`[Portfolio] ${topic} from ${name}`);
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${msg}`);
+  window.location.href = `mailto:tesemagedamo@gmail.com?subject=${subject}&body=${body}`;
+  cDlg.close();
+  showToast("Opening your email app...");
 });
 
-// Scroll reveal
-const observer = new IntersectionObserver(
+// ---------- Subtle Portrait Tilt ----------
+const portraitPlate = document.getElementById("portraitPlate");
+if (portraitPlate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  portraitPlate.addEventListener("pointermove", (e) => {
+    const r = portraitPlate.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    portraitPlate.style.transform = `perspective(900px) rotateY(${px * 8}deg) rotateX(${-py * 8}deg)`;
+  });
+  portraitPlate.addEventListener("pointerleave", () => {
+    portraitPlate.style.transform = "";
+  });
+}
+
+// ---------- Scroll Progress Bar & Gentle Parallax ----------
+const scrollBar = document.getElementById("scrollBar");
+const ibexBg = document.getElementById("ibexBg");
+const coffeeImg = document.getElementById("coffeeImg");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function onScroll() {
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
+  scrollBar.style.width = `${pct.toFixed(1)}%`;
+
+  if (reducedMotion) return;
+  if (ibexBg) {
+    const sec = ibexBg.parentElement.getBoundingClientRect();
+    const shift = Math.max(-60, Math.min(60, -sec.top * 0.14));
+    ibexBg.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
+  }
+  if (coffeeImg) {
+    const sec = coffeeImg.parentElement.getBoundingClientRect();
+    const shift = Math.max(-36, Math.min(36, (sec.top - window.innerHeight * 0.3) * 0.06));
+    coffeeImg.style.transform = `translate3d(0, ${(-6 + shift * 0.18).toFixed(2)}%, 0)`;
+  }
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+// ---------- Scroll Reveal ----------
+const io = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
       }
     });
   },
-  { threshold: 0.1 }
+  { threshold: 0.12 }
 );
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
-renderProjects("all");
-
-/* =========================================================================
-   True Tile-by-Tile Halftone Portrait -> 9 Project Cards Morph Engine
-   - Renders the ENTIRE portrait directly from sampled engraved scanline pixels
-     (no ghost fade!).
-   - As you scroll down, segments 01..09 physically peel away one by one from
-     their exact 3x3 slot in the portrait, leaving a dashed blueprint slot
-     numbered 01..09.
-   - Each departing segment stays grouped as a cohesive cluster of ink streaks
-     and flies directly into its matching project card, which ONLY materializes
-     and sharpens as its pixels arrive and lock in!
-   - Clicking "Dissolve into Projects" runs a smooth ~1.7s cinematic scroll so
-     you can watch every single piece transform in sequence.
-   ========================================================================= */
-(function initPortraitDissolve() {
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const stage = document.getElementById("portraitStage");
-  const heroCanvas = document.getElementById("portraitCanvas");
-  const overlayCanvas = document.getElementById("dissolveOverlay");
-  const dissolveBtn = document.getElementById("dissolveBtn");
-  const replayBtn = document.getElementById("replayBtn");
-  const hintEl = document.getElementById("portraitHint");
-
-  if (!heroCanvas || !overlayCanvas || prefersReduced) {
-    stage?.classList.add("no-canvas");
-    return;
-  }
-
-  const hctx = heroCanvas.getContext("2d");
-  const octx = overlayCanvas.getContext("2d");
-  const img = new Image();
-  img.src = "assets/portrait.jpg";
-
-  const GRID = 60; // 60x60 = 3,600 crisp engraved scanline pixels
-  const SEG_DURATION = 0.36; // each tile completes flight over 36% of scroll range
-  const SEG_STAGGER = 0.075; // sequential wave 01 -> 02 -> ... -> 09
-  let particles = [];
-  let pointer = { x: -999, y: -999, active: false };
-  let scrollProgress = 0;
-  let smoothProgress = 0;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let activeFilter = "all";
-
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      activeFilter = chip.dataset.filter || "all";
-      if (activeFilter !== "all") {
-        // When filtering, keep visible cards crisp and legible
-        document.querySelectorAll("#projectsGrid .project-card").forEach((c) => {
-          c.style.opacity = "1";
-          c.style.transform = "";
-          c.classList.remove("awaiting-pixels");
-        });
-      }
-    });
-  });
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    overlayCanvas.width = Math.floor(window.innerWidth * dpr);
-    overlayCanvas.height = Math.floor(window.innerHeight * dpr);
-    overlayCanvas.style.width = `${window.innerWidth}px`;
-    overlayCanvas.style.height = `${window.innerHeight}px`;
-    octx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const rect = stage.getBoundingClientRect();
-    heroCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
-    heroCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
-    hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  function buildParticles() {
-    const sc = document.createElement("canvas");
-    sc.width = GRID;
-    sc.height = GRID;
-    const sctx = sc.getContext("2d");
-    sctx.drawImage(img, 0, 0, GRID, GRID);
-    const data = sctx.getImageData(0, 0, GRID, GRID).data;
-
-    particles = [];
-    for (let gy = 0; gy < GRID; gy++) {
-      for (let gx = 0; gx < GRID; gx++) {
-        const i = (gy * GRID + gx) * 4;
-        const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-
-        const sx = Math.min(2, Math.floor((gx / GRID) * 3));
-        const sy = Math.min(2, Math.floor((gy / GRID) * 3));
-        const seg = sy * 3 + sx;
-
-        // Local coordinates inside its 3x3 segment (0..1)
-        const lx = (gx / GRID) * 3 - sx;
-        const ly = (gy / GRID) * 3 - sy;
-
-        const seed = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453;
-        const rand = seed - Math.floor(seed);
-
-        particles.push({
-          gx,
-          gy,
-          nx: (gx + 0.5) / GRID,
-          ny: (gy + 0.5) / GRID,
-          seg,
-          lx,
-          ly,
-          lum,
-          dx: 0,
-          dy: 0,
-          microDelay: (rand - 0.5) * 0.09,
-          arcLift: 18 + rand * 38,
-          rand,
-        });
-      }
-    }
-  }
-
-  function updateScrollProgress() {
-    const scrollY = window.scrollY || window.pageYOffset;
-    const projectsEl = document.getElementById("projects");
-    if (!projectsEl) return;
-    const projectsTop = projectsEl.getBoundingClientRect().top + scrollY;
-    const start = 36;
-    const end = Math.max(300, projectsTop - window.innerHeight * 0.3);
-    scrollProgress = Math.max(0, Math.min(1, (scrollY - start) / (end - start)));
-  }
-
-  function easeInOutQuart(t) {
-    return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
-  }
-
-  function segProgress(segIdx, globalP) {
-    const start = segIdx * SEG_STAGGER;
-    const raw = (globalP - start) / SEG_DURATION;
-    return Math.max(0, Math.min(1, raw));
-  }
-
-  function render() {
-    const isLight = document.body.classList.contains("light");
-    const rect = stage.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
-    const cellW = w / GRID;
-    const cellH = h / GRID;
-
-    smoothProgress += (scrollProgress - smoothProgress) * 0.14;
-    if (Math.abs(scrollProgress - smoothProgress) < 0.001) {
-      smoothProgress = scrollProgress;
-    }
-
-    hctx.clearRect(0, 0, w, h);
-    octx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-    // Fetch live rects & compute per-segment morph state
-    const cardEls = Array.from(document.querySelectorAll("#projectsGrid .project-card"));
-    const cardMap = new Map();
-    cardEls.forEach((el) => cardMap.set(el.dataset.projectId, el));
-
-    const segStates = PROJECTS.map((proj, segIdx) => {
-      const sp = segProgress(segIdx, smoothProgress);
-      const cardEl = cardMap.get(proj.id) || null;
-      const cardRect = cardEl ? cardEl.getBoundingClientRect() : null;
-
-      // Update vacated slot blueprint on portrait
-      if (segTiles[segIdx]) {
-        segTiles[segIdx].classList.toggle("is-vacated", sp > 0.25);
-      }
-
-      // Morph project card itself in direct sync with arriving pixels!
-      if (cardEl && activeFilter === "all") {
-        // Card stays veiled (0.12 dashed blueprint) until its pixels start arriving (sp > 0.45)
-        const reveal = Math.max(0, Math.min(1, (sp - 0.45) / 0.52));
-        const eased = easeInOutQuart(reveal);
-        cardEl.style.opacity = (0.14 + 0.86 * eased).toFixed(3);
-        const lift = (1 - eased) * 16;
-        const scale = 0.965 + 0.035 * eased;
-        cardEl.style.transform = eased > 0.99 ? "" : `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-        cardEl.classList.toggle("awaiting-pixels", reveal < 0.65);
-        cardEl.classList.toggle("is-materialized", sp > 0.72 && sp < 0.98);
-      }
-
-      return { sp, cardRect };
-    });
-
-    // Portrait frame visual state
-    const allLeft = smoothProgress > 0.78;
-    stage.classList.toggle("is-dissolved", allLeft);
-    replayBtn.hidden = smoothProgress < 0.5;
-    hintEl.textContent = allLeft
-      ? "All 9 segments moved into their projects"
-      : smoothProgress > 0.08
-        ? `Dissolving segments into projects (${Math.round(smoothProgress * 100)}%)`
-        : "Hover to scatter · Scroll to dissolve 9 tiles into 9 projects";
-
-    // Draw every single particle from real portrait luminance
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      const st = segStates[p.seg];
-      const sp = st.sp;
-
-      // Local stagger within the tile so horizontal engraving peels off crisply
-      const localRaw = Math.max(0, Math.min(1, (sp - 0.05 + p.microDelay) / 0.92));
-      const t = easeInOutQuart(localRaw);
-
-      // Base position inside hero canvas
-      const bx = p.nx * w;
-      const by = p.ny * h;
-
-      // Subtle paper grain vs dark engraved ink contrast
-      const inkStrength = 1 - p.lum;
-      if (inkStrength < 0.06 && t > 0.05) continue;
-
-      // Cursor magnetic ripple when tile is still seated in the portrait
-      if (localRaw < 0.12 && pointer.active) {
-        const vx = bx - pointer.x;
-        const vy = by - pointer.y;
-        const dist = Math.hypot(vx, vy);
-        if (dist < 62 && dist > 0.01) {
-          const force = (1 - dist / 62) * 22;
-          p.dx += ((vx / dist) * force * 1.4 - p.dx) * 0.25;
-          p.dy += ((vy / dist) * force * 0.45 - p.dy) * 0.25;
-        } else {
-          p.dx *= 0.86;
-          p.dy *= 0.86;
-        }
-      } else {
-        p.dx *= 0.82;
-        p.dy *= 0.82;
-      }
-
-      if (localRaw <= 0.02) {
-        // Seated cleanly inside hero portrait: draw engraved horizontal scanline pixel
-        // Match exact portrait polarity (dark ink on warm paper in light mode, crisp ivory ink in dark mode)
-        const v = isLight ? Math.round(p.lum * 238) : Math.round(28 + (1 - p.lum) * 218);
-        const lineW = cellW * (isLight ? 1.08 : (0.35 + inkStrength * 0.95));
-        const lineH = cellH * (0.45 + inkStrength * 0.52);
-        hctx.fillStyle = `rgb(${v},${v},${v})`;
-        hctx.fillRect(bx + p.dx - lineW * 0.5, by + p.dy - lineH * 0.5, lineW, lineH);
-        continue;
-      }
-
-      // In flight on fixed overlay canvas toward its EXACT project card!
-      if (!st.cardRect || localRaw >= 0.99 || inkStrength < 0.14) continue;
-
-      const startX = rect.left + bx + p.dx;
-      const startY = rect.top + by + p.dy;
-
-      // Map tile pixels cleanly across the matching card's full rectangle
-      const endX = st.cardRect.left + 12 + p.lx * Math.max(10, st.cardRect.width - 24);
-      const endY = st.cardRect.top + 12 + p.ly * Math.max(10, st.cardRect.height - 24);
-
-      const arc = Math.sin(t * Math.PI);
-      const curX = startX + (endX - startX) * t;
-      const curY = startY + (endY - startY) * t - arc * p.arcLift;
-
-      // Particles expand slightly as the small tile stretches to fill the card
-      const scaleW = 1 + t * ((st.cardRect.width / (w / 3)) * 0.35);
-      const pw = Math.max(2, cellW * scaleW * (0.65 + arc * 0.9));
-      const ph = Math.max(1.8, cellH * (0.65 + (1 - arc) * 0.2));
-
-      // Fade out neatly right as the card itself takes over (t > 0.72)
-      const fadeOut = localRaw > 0.72 ? Math.max(0, 1 - (localRaw - 0.72) / 0.28) : 1;
-      const alpha = Math.min(1, inkStrength * 1.25) * fadeOut;
-      if (alpha < 0.03) continue;
-
-      const rgb = isLight ? "17,17,21" : "242,242,245";
-      octx.fillStyle = `rgba(${rgb},${alpha.toFixed(3)})`;
-      octx.fillRect(curX - pw * 0.5, curY - ph * 0.5, pw, ph);
-    }
-
-    requestAnimationFrame(render);
-  }
-
-  function cinematicScrollTo(targetY, durationMs = 1750) {
-    const startY = window.scrollY || window.pageYOffset;
-    const dist = targetY - startY;
-    const startT = performance.now();
-    function step(now) {
-      const p = Math.min(1, (now - startT) / durationMs);
-      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-      window.scrollTo(0, startY + dist * e);
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
-  stage.addEventListener("pointermove", (e) => {
-    const r = stage.getBoundingClientRect();
-    pointer.x = e.clientX - r.left;
-    pointer.y = e.clientY - r.top;
-    pointer.active = true;
-  });
-  stage.addEventListener("pointerleave", () => {
-    pointer.active = false;
-  });
-
-  dissolveBtn.addEventListener("click", () => {
-    const allChip = document.querySelector('.chip[data-filter="all"]');
-    if (allChip && !allChip.classList.contains("active")) {
-      allChip.click();
-    }
-    const projectsEl = document.getElementById("projects");
-    if (projectsEl) {
-      const targetY = projectsEl.getBoundingClientRect().top + window.scrollY - 90;
-      cinematicScrollTo(targetY, 1750);
-    }
-  });
-
-  replayBtn.addEventListener("click", () => {
-    cinematicScrollTo(0, 1400);
-  });
-
-  window.addEventListener("scroll", updateScrollProgress, { passive: true });
-  window.addEventListener("resize", () => {
-    resize();
-    updateScrollProgress();
-  });
-
-  img.onload = () => {
-    resize();
-    buildParticles();
-    updateScrollProgress();
-    requestAnimationFrame(render);
-  };
-  img.onerror = () => {
-    stage.classList.add("no-canvas");
-  };
-})();
