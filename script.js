@@ -67,16 +67,33 @@ const PROJECTS = [
     tone: "moss",
     featured: true,
     summary:
-      "Offline-first autonomous and manual patrol platform combining dual ESP32 boards, FastAPI + OpenCV ML inference, offline face matching, a Three.js 3D twin with live ultrasonic radar, and an Expo Android app.",
+      "Offline-first autonomous and manual patrol platform combining dual ESP32 boards, FastAPI + OpenCV ML inference, SegFormer road segmentation, offline face matching, a Three.js 3D twin with live ultrasonic radar, and an Expo Android app.",
     highlights: [
-      "Four real-time road detections (trash, staying too long, slow crossing, clothing colour rules) with SQLite incident storage and CSV/PDF export.",
+      "Four real-time road detections (trash, staying too long, slow crossing, clothing colour rules) with SQLite incident storage, video test server, and CSV/PDF export.",
       "Offline YuNet + SFace face recognition triggered automatically on colour-rule matches with zoomed face crops.",
       "Dual ESP32 firmware with latched manual driving, MPU6050 3D tilt, camera pan servo, DFPlayer alerts, and RGB strobe feedback.",
-      "Role-based auth (admin/guard) with scrypt password hashing, password change, session revocation, and Expo mobile monitoring.",
+      "Role-based auth (admin/guard) with scrypt hashing, session revocation, 34/34 passing unit tests, and a published evaluation & roadmap report.",
     ],
     tags: ["Python", "FastAPI", "OpenCV", "Three.js", "React", "Expo", "ESP32"],
     repoUrl: "https://github.com/gedamotesema/campus-patrol-robot",
-    privateNote: "Private repo",
+  },
+  {
+    id: "perpwatch",
+    title: "Perpwatch",
+    category: ["fullstack", "ai"],
+    badge: "Real-Time Systems",
+    icon: "analytics",
+    tone: "gold",
+    summary:
+      "Self-hosted crypto perpetuals orderflow and news correlation monitor streaming Hyperliquid WebSocket data alongside multi-source news, anomaly detection, and alerting in a flat dark trading UI.",
+    highlights: [
+      "Streams live Hyperliquid trades, prices, and funding (with optional Binance/Bybit cross-check) into a SQLite-backed Express & React/Vite dashboard.",
+      "Multi-source collector pipeline covering RSS, CoinGecko, Finnhub, FRED, CryptoPanic, and mempool feeds with deduplication and keyword impact scoring.",
+      "Correlates price/OI/trade anomalies to news clusters with optional Gemini/Groq enrichment plus Telegram and Discord alert routing.",
+      "Hardened production setup with timing-safe password auth, security headers, non-root Docker Compose deploy, CI workflows, and 14/14 passing unit tests.",
+    ],
+    tags: ["TypeScript", "React", "Node.js", "SQLite", "WebSockets", "Docker"],
+    repoUrl: "https://github.com/gedamotesema/perpwatch",
   },
   {
     id: "yastewawku",
@@ -334,7 +351,7 @@ function renderProjects(filter = "all") {
       <div class="proj-body">
         <div class="proj-title-row">
           <h3>${p.title}</h3>
-          <span class="proj-idx">0${idx + 1}</span>
+          <span class="proj-idx">${String(idx + 1).padStart(2, "0")}</span>
         </div>
         <p>${p.summary}</p>
         <div class="tag-row">
@@ -504,7 +521,7 @@ if (curtain) {
 }
 
 // ---------- Pinned Horizontal Case-Studies Showcase Reel ----------
-const REEL_IDS = ["campus-patrol-robot", "yastewawku", "digital-edir", "wachemo-weather"];
+const REEL_IDS = ["campus-patrol-robot", "perpwatch", "yastewawku", "digital-edir"];
 const reelSection = document.getElementById("reelSection");
 const reelTrack = document.getElementById("reelTrack");
 const reelCount = document.getElementById("reelCount");
